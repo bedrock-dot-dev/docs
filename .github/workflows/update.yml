@@ -36,6 +36,12 @@ jobs:
               persist-credentials: false
               sparse-checkout: |
                 /documentation/
+                /metadata/doc_modules/
+                /metadata/vanilladata_modules/mojang-blocks.json
+                /metadata/json_schemas/
+                /behavior_pack/items/
+                /behavior_pack/blocks/
+                /behavior_pack/entities/
                 /version.json
               sparse-checkout-cone-mode: false
 
@@ -49,6 +55,12 @@ jobs:
               persist-credentials: false
               sparse-checkout: |
                 /documentation/
+                /metadata/doc_modules/
+                /metadata/vanilladata_modules/mojang-blocks.json
+                /metadata/json_schemas/
+                /behavior_pack/items/
+                /behavior_pack/blocks/
+                /behavior_pack/entities/
                 /version.json
               sparse-checkout-cone-mode: false
 
