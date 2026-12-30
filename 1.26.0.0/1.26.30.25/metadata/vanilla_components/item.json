@@ -1,0 +1,850 @@
+{
+  "minecraft:block": {
+    "example": {
+      "identifier": "minecraft:camera",
+      "value": "minecraft:camera"
+    },
+    "fields": [],
+    "used_by": [
+      "minecraft:camera"
+    ]
+  },
+  "minecraft:bundle_interaction": {
+    "example": {
+      "identifier": "minecraft:black_bundle",
+      "value": {
+        "num_viewable_slots": 12
+      }
+    },
+    "fields": [
+      "num_viewable_slots"
+    ],
+    "used_by": [
+      "minecraft:black_bundle",
+      "minecraft:blue_bundle",
+      "minecraft:brown_bundle",
+      "minecraft:bundle",
+      "minecraft:cyan_bundle",
+      "minecraft:gray_bundle",
+      "minecraft:green_bundle",
+      "minecraft:light_blue_bundle",
+      "minecraft:light_gray_bundle",
+      "minecraft:lime_bundle",
+      "minecraft:magenta_bundle",
+      "minecraft:orange_bundle",
+      "minecraft:pink_bundle",
+      "minecraft:purple_bundle",
+      "minecraft:red_bundle",
+      "minecraft:white_bundle",
+      "minecraft:yellow_bundle"
+    ]
+  },
+  "minecraft:camera": {
+    "example": {
+      "identifier": "minecraft:camera",
+      "value": {
+        "black_bars_duration": 0.2,
+        "black_bars_screen_ratio": 0.08,
+        "picture_duration": 1.0,
+        "shutter_duration": 0.2,
+        "slide_away_duration": 0.2
+      }
+    },
+    "fields": [
+      "black_bars_duration",
+      "black_bars_screen_ratio",
+      "picture_duration",
+      "shutter_duration",
+      "slide_away_duration"
+    ],
+    "used_by": [
+      "minecraft:camera"
+    ]
+  },
+  "minecraft:cooldown": {
+    "example": {
+      "identifier": "minecraft:wind_charge",
+      "value": {
+        "category": "wind_charge",
+        "duration": 0.5
+      }
+    },
+    "fields": [
+      "category",
+      "duration",
+      "type"
+    ],
+    "used_by": [
+      "minecraft:copper_spear",
+      "minecraft:diamond_spear",
+      "minecraft:golden_spear",
+      "minecraft:iron_spear",
+      "minecraft:netherite_spear",
+      "minecraft:stone_spear",
+      "minecraft:wind_charge",
+      "minecraft:wooden_spear"
+    ]
+  },
+  "minecraft:damage": {
+    "example": {
+      "identifier": "minecraft:copper_spear",
+      "value": {
+        "value": 2
+      }
+    },
+    "fields": [
+      "value"
+    ],
+    "used_by": [
+      "minecraft:copper_spear",
+      "minecraft:diamond_spear",
+      "minecraft:golden_spear",
+      "minecraft:iron_spear",
+      "minecraft:netherite_spear",
+      "minecraft:stone_spear",
+      "minecraft:wooden_spear"
+    ]
+  },
+  "minecraft:display_name": {
+    "example": {
+      "identifier": "minecraft:ominous_trial_key",
+      "value": {
+        "value": "item.ominous_trial_key.name"
+      }
+    },
+    "fields": [
+      "value"
+    ],
+    "used_by": [
+      "minecraft:apple",
+      "minecraft:breeze_rod",
+      "minecraft:copper_spear",
+      "minecraft:diamond_spear",
+      "minecraft:golden_spear",
+      "minecraft:iron_spear",
+      "minecraft:netherite_spear",
+      "minecraft:ominous_trial_key",
+      "minecraft:stone_spear",
+      "minecraft:trial_key",
+      "minecraft:wind_charge",
+      "minecraft:wooden_spear"
+    ]
+  },
+  "minecraft:durability": {
+    "example": {
+      "identifier": "minecraft:diamond_spear",
+      "value": {
+        "damage_chance": {
+          "max": 100,
+          "min": 0
+        },
+        "max_durability": 1560
+      }
+    },
+    "fields": [
+      "damage_chance",
+      "max_durability"
+    ],
+    "used_by": [
+      "minecraft:copper_spear",
+      "minecraft:diamond_spear",
+      "minecraft:golden_spear",
+      "minecraft:iron_spear",
+      "minecraft:netherite_spear",
+      "minecraft:stone_spear",
+      "minecraft:wooden_spear"
+    ]
+  },
+  "minecraft:enchantable": {
+    "example": {
+      "identifier": "minecraft:copper_spear",
+      "value": {
+        "slot": "melee_spear",
+        "value": 13
+      }
+    },
+    "fields": [
+      "slot",
+      "value"
+    ],
+    "used_by": [
+      "minecraft:copper_spear",
+      "minecraft:diamond_spear",
+      "minecraft:golden_spear",
+      "minecraft:iron_spear",
+      "minecraft:netherite_spear",
+      "minecraft:stone_spear",
+      "minecraft:wooden_spear"
+    ]
+  },
+  "minecraft:fire_resistant": {
+    "example": {
+      "identifier": "minecraft:netherite_spear",
+      "value": {
+        "value": true
+      }
+    },
+    "fields": [
+      "value"
+    ],
+    "used_by": [
+      "minecraft:netherite_spear"
+    ]
+  },
+  "minecraft:foil": {
+    "example": {
+      "identifier": "minecraft:appleEnchanted",
+      "value": true
+    },
+    "fields": [],
+    "used_by": [
+      "minecraft:appleEnchanted",
+      "minecraft:golden_apple"
+    ]
+  },
+  "minecraft:food": {
+    "example": {
+      "identifier": "minecraft:apple",
+      "value": {
+        "nutrition": 4,
+        "saturation_modifier": 0.3
+      }
+    },
+    "fields": [
+      "can_always_eat",
+      "cooldown_time",
+      "cooldown_type",
+      "effects",
+      "is_meat",
+      "nutrition",
+      "on_use_action",
+      "on_use_range",
+      "remove_effects",
+      "saturation_modifier",
+      "using_converts_to"
+    ],
+    "used_by": [
+      "minecraft:apple",
+      "minecraft:appleEnchanted",
+      "minecraft:baked_potato",
+      "minecraft:beef",
+      "minecraft:beetroot",
+      "minecraft:beetroot_soup",
+      "minecraft:bread",
+      "minecraft:carrot",
+      "minecraft:chicken",
+      "minecraft:chorus_fruit",
+      "minecraft:clownfish",
+      "minecraft:cooked_beef",
+      "minecraft:cooked_chicken",
+      "minecraft:cooked_fish",
+      "minecraft:cooked_porkchop",
+      "minecraft:cooked_rabbit",
+      "minecraft:cooked_salmon",
+      "minecraft:cookie",
+      "minecraft:dried_kelp",
+      "minecraft:fish",
+      "minecraft:glow_berries",
+      "minecraft:golden_apple",
+      "minecraft:golden_carrot",
+      "minecraft:honey_bottle",
+      "minecraft:melon",
+      "minecraft:mushroom_stew",
+      "minecraft:muttonCooked",
+      "minecraft:muttonRaw",
+      "minecraft:poisonous_potato",
+      "minecraft:porkchop",
+      "minecraft:potato",
+      "minecraft:pufferfish",
+      "minecraft:pumpkin_pie",
+      "minecraft:rabbit",
+      "minecraft:rabbit_stew",
+      "minecraft:rotten_flesh",
+      "minecraft:salmon",
+      "minecraft:spider_eye",
+      "minecraft:suspicious_stew",
+      "minecraft:sweet_berries"
+    ]
+  },
+  "minecraft:fuel": {
+    "example": {
+      "identifier": "minecraft:wooden_spear",
+      "value": {
+        "duration": 10.0
+      }
+    },
+    "fields": [
+      "duration"
+    ],
+    "used_by": [
+      "minecraft:wooden_spear"
+    ]
+  },
+  "minecraft:hand_equipped": {
+    "example": {
+      "identifier": "minecraft:breeze_rod",
+      "value": {
+        "value": true
+      }
+    },
+    "fields": [
+      "value"
+    ],
+    "used_by": [
+      "minecraft:appleEnchanted",
+      "minecraft:breeze_rod",
+      "minecraft:copper_spear",
+      "minecraft:diamond_spear",
+      "minecraft:golden_spear",
+      "minecraft:iron_spear",
+      "minecraft:netherite_spear",
+      "minecraft:stone_spear",
+      "minecraft:wooden_spear"
+    ]
+  },
+  "minecraft:icon": {
+    "example": {
+      "identifier": "minecraft:ominous_trial_key",
+      "value": {
+        "textures": {
+          "default": "ominous_trial_key"
+        }
+      }
+    },
+    "fields": [
+      "textures"
+    ],
+    "used_by": [
+      "minecraft:apple",
+      "minecraft:black_bundle",
+      "minecraft:blue_bundle",
+      "minecraft:breeze_rod",
+      "minecraft:brown_bundle",
+      "minecraft:bundle",
+      "minecraft:copper_spear",
+      "minecraft:cyan_bundle",
+      "minecraft:diamond_spear",
+      "minecraft:golden_spear",
+      "minecraft:gray_bundle",
+      "minecraft:green_bundle",
+      "minecraft:iron_spear",
+      "minecraft:light_blue_bundle",
+      "minecraft:light_gray_bundle",
+      "minecraft:lime_bundle",
+      "minecraft:magenta_bundle",
+      "minecraft:netherite_spear",
+      "minecraft:ominous_trial_key",
+      "minecraft:orange_bundle",
+      "minecraft:pink_bundle",
+      "minecraft:purple_bundle",
+      "minecraft:red_bundle",
+      "minecraft:stone_spear",
+      "minecraft:trial_key",
+      "minecraft:white_bundle",
+      "minecraft:wind_charge",
+      "minecraft:wooden_spear",
+      "minecraft:yellow_bundle"
+    ]
+  },
+  "minecraft:kinetic_weapon": {
+    "example": {
+      "identifier": "minecraft:diamond_spear",
+      "value": {
+        "creative_reach": {
+          "max": 7.5,
+          "min": 2.0
+        },
+        "damage_conditions": {
+          "max_duration": 200,
+          "min_relative_speed": 4.6
+        },
+        "damage_multiplier": 1.075,
+        "delay": 10,
+        "dismount_conditions": {
+          "max_duration": 60,
+          "min_speed": 10.0
+        },
+        "hitbox_margin": 0.25,
+        "knockback_conditions": {
+          "max_duration": 130,
+          "min_speed": 5.1
+        },
+        "reach": {
+          "max": 4.5,
+          "min": 2.0
+        }
+      }
+    },
+    "fields": [
+      "creative_reach",
+      "damage_conditions",
+      "damage_multiplier",
+      "delay",
+      "dismount_conditions",
+      "hitbox_margin",
+      "knockback_conditions",
+      "reach"
+    ],
+    "used_by": [
+      "minecraft:copper_spear",
+      "minecraft:diamond_spear",
+      "minecraft:golden_spear",
+      "minecraft:iron_spear",
+      "minecraft:netherite_spear",
+      "minecraft:stone_spear",
+      "minecraft:wooden_spear"
+    ]
+  },
+  "minecraft:max_damage": {
+    "example": {
+      "identifier": "minecraft:clownfish",
+      "value": 0
+    },
+    "fields": [],
+    "used_by": [
+      "minecraft:clownfish",
+      "minecraft:cooked_fish",
+      "minecraft:cooked_salmon",
+      "minecraft:fish",
+      "minecraft:pufferfish",
+      "minecraft:salmon"
+    ]
+  },
+  "minecraft:max_stack_size": {
+    "example": {
+      "identifier": "minecraft:copper_spear",
+      "value": 1
+    },
+    "fields": [],
+    "used_by": [
+      "minecraft:beetroot_soup",
+      "minecraft:black_bundle",
+      "minecraft:blue_bundle",
+      "minecraft:brown_bundle",
+      "minecraft:bundle",
+      "minecraft:copper_spear",
+      "minecraft:cyan_bundle",
+      "minecraft:diamond_spear",
+      "minecraft:golden_spear",
+      "minecraft:gray_bundle",
+      "minecraft:green_bundle",
+      "minecraft:honey_bottle",
+      "minecraft:iron_spear",
+      "minecraft:light_blue_bundle",
+      "minecraft:light_gray_bundle",
+      "minecraft:lime_bundle",
+      "minecraft:magenta_bundle",
+      "minecraft:mushroom_stew",
+      "minecraft:netherite_spear",
+      "minecraft:orange_bundle",
+      "minecraft:pink_bundle",
+      "minecraft:purple_bundle",
+      "minecraft:rabbit_stew",
+      "minecraft:red_bundle",
+      "minecraft:stone_spear",
+      "minecraft:suspicious_stew",
+      "minecraft:white_bundle",
+      "minecraft:wooden_spear",
+      "minecraft:yellow_bundle"
+    ]
+  },
+  "minecraft:piercing_weapon": {
+    "example": {
+      "identifier": "minecraft:copper_spear",
+      "value": {
+        "creative_reach": {
+          "max": 7.5,
+          "min": 2.0
+        },
+        "hitbox_margin": 0.25,
+        "reach": {
+          "max": 4.5,
+          "min": 2.0
+        }
+      }
+    },
+    "fields": [
+      "creative_reach",
+      "hitbox_margin",
+      "reach"
+    ],
+    "used_by": [
+      "minecraft:copper_spear",
+      "minecraft:diamond_spear",
+      "minecraft:golden_spear",
+      "minecraft:iron_spear",
+      "minecraft:netherite_spear",
+      "minecraft:stone_spear",
+      "minecraft:wooden_spear"
+    ]
+  },
+  "minecraft:projectile": {
+    "example": {
+      "identifier": "minecraft:wind_charge",
+      "value": {
+        "projectile_entity": "wind_charge_projectile"
+      }
+    },
+    "fields": [
+      "projectile_entity"
+    ],
+    "used_by": [
+      "minecraft:wind_charge"
+    ]
+  },
+  "minecraft:repairable": {
+    "example": {
+      "identifier": "minecraft:stone_spear",
+      "value": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:stone_spear"
+            ],
+            "repair_amount": "context.other->query.remaining_durability"
+          },
+          {
+            "items": [
+              {
+                "tags": "q.all_tags('minecraft:stone_tool_materials')"
+              }
+            ],
+            "repair_amount": "query.max_durability * 0.25"
+          }
+        ]
+      }
+    },
+    "fields": [
+      "repair_items"
+    ],
+    "used_by": [
+      "minecraft:copper_spear",
+      "minecraft:diamond_spear",
+      "minecraft:golden_spear",
+      "minecraft:iron_spear",
+      "minecraft:netherite_spear",
+      "minecraft:stone_spear",
+      "minecraft:wooden_spear"
+    ]
+  },
+  "minecraft:seed": {
+    "example": {
+      "identifier": "minecraft:glow_berries",
+      "value": {
+        "crop_result": "cave_vines",
+        "plant_at": [
+          "cave_vines",
+          "cave_vines_head_with_berries"
+        ],
+        "plant_at_any_solid_surface": true,
+        "plant_at_face": "DOWN"
+      }
+    },
+    "fields": [
+      "crop_result",
+      "plant_at",
+      "plant_at_any_solid_surface",
+      "plant_at_face"
+    ],
+    "used_by": [
+      "minecraft:beetroot_seeds",
+      "minecraft:carrot",
+      "minecraft:glow_berries",
+      "minecraft:melon_seeds",
+      "minecraft:nether_wart",
+      "minecraft:pitcher_pod",
+      "minecraft:potato",
+      "minecraft:pumpkin_seeds",
+      "minecraft:sweet_berries",
+      "minecraft:torchflower_seeds",
+      "minecraft:wheat_seeds"
+    ]
+  },
+  "minecraft:stacked_by_data": {
+    "example": {
+      "identifier": "minecraft:appleEnchanted",
+      "value": true
+    },
+    "fields": [],
+    "used_by": [
+      "minecraft:appleEnchanted",
+      "minecraft:clownfish",
+      "minecraft:cooked_fish",
+      "minecraft:cooked_salmon",
+      "minecraft:fish",
+      "minecraft:golden_apple",
+      "minecraft:pufferfish",
+      "minecraft:salmon"
+    ]
+  },
+  "minecraft:storage_item": {
+    "example": {
+      "identifier": "minecraft:black_bundle",
+      "value": {
+        "allow_nested_storage_items": true,
+        "banned_items": [
+          "minecraft:shulker_box",
+          "minecraft:undyed_shulker_box"
+        ],
+        "max_slots": 64
+      }
+    },
+    "fields": [
+      "allow_nested_storage_items",
+      "banned_items",
+      "max_slots"
+    ],
+    "used_by": [
+      "minecraft:black_bundle",
+      "minecraft:blue_bundle",
+      "minecraft:brown_bundle",
+      "minecraft:bundle",
+      "minecraft:cyan_bundle",
+      "minecraft:gray_bundle",
+      "minecraft:green_bundle",
+      "minecraft:light_blue_bundle",
+      "minecraft:light_gray_bundle",
+      "minecraft:lime_bundle",
+      "minecraft:magenta_bundle",
+      "minecraft:orange_bundle",
+      "minecraft:pink_bundle",
+      "minecraft:purple_bundle",
+      "minecraft:red_bundle",
+      "minecraft:white_bundle",
+      "minecraft:yellow_bundle"
+    ]
+  },
+  "minecraft:storage_weight_limit": {
+    "example": {
+      "identifier": "minecraft:black_bundle",
+      "value": {
+        "max_weight_limit": 64
+      }
+    },
+    "fields": [
+      "max_weight_limit"
+    ],
+    "used_by": [
+      "minecraft:black_bundle",
+      "minecraft:blue_bundle",
+      "minecraft:brown_bundle",
+      "minecraft:bundle",
+      "minecraft:cyan_bundle",
+      "minecraft:gray_bundle",
+      "minecraft:green_bundle",
+      "minecraft:light_blue_bundle",
+      "minecraft:light_gray_bundle",
+      "minecraft:lime_bundle",
+      "minecraft:magenta_bundle",
+      "minecraft:orange_bundle",
+      "minecraft:pink_bundle",
+      "minecraft:purple_bundle",
+      "minecraft:red_bundle",
+      "minecraft:white_bundle",
+      "minecraft:yellow_bundle"
+    ]
+  },
+  "minecraft:storage_weight_modifier": {
+    "example": {
+      "identifier": "minecraft:black_bundle",
+      "value": {
+        "weight_in_storage_item": 4
+      }
+    },
+    "fields": [
+      "weight_in_storage_item"
+    ],
+    "used_by": [
+      "minecraft:black_bundle",
+      "minecraft:blue_bundle",
+      "minecraft:brown_bundle",
+      "minecraft:bundle",
+      "minecraft:cyan_bundle",
+      "minecraft:gray_bundle",
+      "minecraft:green_bundle",
+      "minecraft:light_blue_bundle",
+      "minecraft:light_gray_bundle",
+      "minecraft:lime_bundle",
+      "minecraft:magenta_bundle",
+      "minecraft:orange_bundle",
+      "minecraft:pink_bundle",
+      "minecraft:purple_bundle",
+      "minecraft:red_bundle",
+      "minecraft:white_bundle",
+      "minecraft:yellow_bundle"
+    ]
+  },
+  "minecraft:swing_duration": {
+    "example": {
+      "identifier": "minecraft:copper_spear",
+      "value": {
+        "value": 0.85
+      }
+    },
+    "fields": [
+      "value"
+    ],
+    "used_by": [
+      "minecraft:copper_spear",
+      "minecraft:diamond_spear",
+      "minecraft:golden_spear",
+      "minecraft:iron_spear",
+      "minecraft:netherite_spear",
+      "minecraft:stone_spear",
+      "minecraft:wooden_spear"
+    ]
+  },
+  "minecraft:swing_sounds": {
+    "example": {
+      "identifier": "minecraft:netherite_spear",
+      "value": {
+        "attack_hit": "item.netherite_spear.attack_hit",
+        "attack_miss": "item.netherite_spear.attack_miss"
+      }
+    },
+    "fields": [
+      "attack_hit",
+      "attack_miss"
+    ],
+    "used_by": [
+      "minecraft:copper_spear",
+      "minecraft:diamond_spear",
+      "minecraft:golden_spear",
+      "minecraft:iron_spear",
+      "minecraft:netherite_spear",
+      "minecraft:stone_spear",
+      "minecraft:wooden_spear"
+    ]
+  },
+  "minecraft:tags": {
+    "example": {
+      "identifier": "minecraft:apple",
+      "value": {
+        "tags": [
+          "minecraft:is_food"
+        ]
+      }
+    },
+    "fields": [
+      "tags"
+    ],
+    "used_by": [
+      "minecraft:apple",
+      "minecraft:copper_spear",
+      "minecraft:diamond_spear",
+      "minecraft:golden_spear",
+      "minecraft:iron_spear",
+      "minecraft:netherite_spear",
+      "minecraft:stone_spear",
+      "minecraft:wooden_spear"
+    ]
+  },
+  "minecraft:throwable": {
+    "example": {
+      "identifier": "minecraft:wind_charge",
+      "value": {
+        "do_swing_animation": true,
+        "launch_power_scale": 1.5,
+        "max_launch_power": 1.5
+      }
+    },
+    "fields": [
+      "do_swing_animation",
+      "launch_power_scale",
+      "max_launch_power"
+    ],
+    "used_by": [
+      "minecraft:wind_charge"
+    ]
+  },
+  "minecraft:use_animation": {
+    "example": {
+      "identifier": "minecraft:apple",
+      "value": {
+        "value": "eat"
+      }
+    },
+    "fields": [
+      "value"
+    ],
+    "used_by": [
+      "minecraft:apple"
+    ]
+  },
+  "minecraft:use_duration": {
+    "example": {
+      "identifier": "minecraft:glow_berries",
+      "value": 32
+    },
+    "fields": [],
+    "used_by": [
+      "minecraft:appleEnchanted",
+      "minecraft:baked_potato",
+      "minecraft:beef",
+      "minecraft:beetroot",
+      "minecraft:beetroot_soup",
+      "minecraft:bread",
+      "minecraft:camera",
+      "minecraft:carrot",
+      "minecraft:chicken",
+      "minecraft:chorus_fruit",
+      "minecraft:clownfish",
+      "minecraft:cooked_beef",
+      "minecraft:cooked_chicken",
+      "minecraft:cooked_fish",
+      "minecraft:cooked_porkchop",
+      "minecraft:cooked_rabbit",
+      "minecraft:cooked_salmon",
+      "minecraft:cookie",
+      "minecraft:dried_kelp",
+      "minecraft:fish",
+      "minecraft:glow_berries",
+      "minecraft:golden_apple",
+      "minecraft:golden_carrot",
+      "minecraft:honey_bottle",
+      "minecraft:melon",
+      "minecraft:mushroom_stew",
+      "minecraft:muttonCooked",
+      "minecraft:muttonRaw",
+      "minecraft:poisonous_potato",
+      "minecraft:porkchop",
+      "minecraft:potato",
+      "minecraft:pufferfish",
+      "minecraft:pumpkin_pie",
+      "minecraft:rabbit",
+      "minecraft:rabbit_stew",
+      "minecraft:rotten_flesh",
+      "minecraft:salmon",
+      "minecraft:spider_eye",
+      "minecraft:suspicious_stew",
+      "minecraft:sweet_berries"
+    ]
+  },
+  "minecraft:use_modifiers": {
+    "example": {
+      "identifier": "minecraft:apple",
+      "value": {
+        "movement_modifier": 0.35,
+        "start_using": "always",
+        "use_duration": 1.6
+      }
+    },
+    "fields": [
+      "emit_vibrations",
+      "movement_modifier",
+      "start_sound",
+      "start_using",
+      "use_duration"
+    ],
+    "used_by": [
+      "minecraft:apple",
+      "minecraft:copper_spear",
+      "minecraft:diamond_spear",
+      "minecraft:golden_spear",
+      "minecraft:iron_spear",
+      "minecraft:netherite_spear",
+      "minecraft:stone_spear",
+      "minecraft:wooden_spear"
+    ]
+  }
+}

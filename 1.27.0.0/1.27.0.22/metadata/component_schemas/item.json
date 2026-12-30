@@ -1,0 +1,3127 @@
+{
+  "definitions": {
+    "Ammunition": {
+      "properties": {
+        "item": {
+          "$ref": "#/definitions/Item Descriptor",
+          "description": "Ammunition item description identifier.",
+          "x-ordinal-index": 0
+        },
+        "search_inventory": {
+          "default": false,
+          "description": "Can search inventory? Default is set to false.",
+          "type": "boolean",
+          "x-ordinal-index": 2,
+          "x-underlying-type": "boolean"
+        },
+        "use_in_creative": {
+          "default": false,
+          "description": "Can use in creative mode? Default is set to false.",
+          "type": "boolean",
+          "x-ordinal-index": 3,
+          "x-underlying-type": "boolean"
+        },
+        "use_offhand": {
+          "default": false,
+          "description": "Can use off-hand? Default is set to false.",
+          "type": "boolean",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "boolean"
+        }
+      },
+      "required": [
+        "item"
+      ],
+      "title": "Ammunition",
+      "type": "object",
+      "x-format-version": "1.20.50"
+    },
+    "Animation": {
+      "enum": [
+        "none",
+        "eat",
+        "drink",
+        "block",
+        "bow",
+        "camera",
+        "crossbow",
+        "spear",
+        "spyglass",
+        "brush"
+      ],
+      "title": "Animation",
+      "type": "string",
+      "x-enum-binary-value": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        6,
+        10,
+        12
+      ],
+      "x-format-version": "1.20.50",
+      "x-underlying-type": "uint8"
+    },
+    "Block Descriptor": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/BlockDescriptorProxy",
+          "x-runtime-constraint-description": "Check that a valid block name or expression is provided, and in the latter case verify that there are no block states as well"
+        },
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "$ref": "#/definitions/BlockDescriptorProxy",
+          "x-runtime-constraint-description": "Check that a valid block name or expression is provided, and in the latter case verify that there are no block states as well"
+        }
+      ],
+      "title": "Block Descriptor",
+      "x-format-version": "1.20.50"
+    },
+    "Block Reference": {
+      "title": "Block Reference",
+      "type": "string",
+      "x-format-version": "legacy"
+    },
+    "BlockDescriptorProxy": {
+      "properties": {
+        "name": {
+          "default": "",
+          "type": "string",
+          "x-ordinal-index": 0
+        },
+        "states": {
+          "additionalProperties": {
+            "$ref": "#/definitions/compound_proxy"
+          },
+          "default": {},
+          "type": "object",
+          "x-ordinal-index": 2
+        },
+        "tags": {
+          "default": "",
+          "type": "string",
+          "x-ordinal-index": 1
+        }
+      },
+      "title": "BlockDescriptorProxy",
+      "type": "object",
+      "x-format-version": "1.20.50"
+    },
+    "BlockInfo": {
+      "properties": {
+        "block": {
+          "$ref": "#/definitions/Block Descriptor",
+          "description": "Block to be dug.",
+          "x-ordinal-index": 0
+        },
+        "speed": {
+          "description": "Digging speed for the correlating block(s).",
+          "type": "integer",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "int32"
+        }
+      },
+      "required": [
+        "block",
+        "speed"
+      ],
+      "title": "BlockInfo",
+      "type": "object",
+      "x-format-version": "1.20.50"
+    },
+    "Color255RGB": {
+      "$metaProperties": {
+        "CEREAL_EDITOR_SCHEMA_TAG": "type:color"
+      },
+      "oneOf": [
+        {
+          "pattern": "^#[a-fA-F0-9]{6}$",
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "integer",
+            "x-underlying-type": "int32"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      ],
+      "title": "Color255RGB",
+      "x-format-version": "legacy"
+    },
+    "Entity Reference": {
+      "title": "Entity Reference",
+      "type": "string",
+      "x-format-version": "legacy"
+    },
+    "EquipmentSlot": {
+      "enum": [
+        "slot.weapon.mainhand",
+        "slot.weapon.offhand",
+        "slot.armor.head",
+        "slot.armor.chest",
+        "slot.armor.legs",
+        "slot.armor.feet",
+        "slot.armor.body"
+      ],
+      "title": "EquipmentSlot",
+      "type": "string",
+      "x-enum-binary-value": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "x-format-version": "1.20.50",
+      "x-underlying-type": "int32"
+    },
+    "FloatRange": {
+      "properties": {
+        "max": {
+          "default": 0,
+          "type": "number",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "float"
+        },
+        "min": {
+          "default": 0,
+          "type": "number",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "float"
+        }
+      },
+      "title": "FloatRange",
+      "type": "object",
+      "x-format-version": "legacy"
+    },
+    "IntRange": {
+      "properties": {
+        "max": {
+          "default": 0,
+          "type": "integer",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "int32"
+        },
+        "min": {
+          "default": 0,
+          "type": "integer",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "int32"
+        }
+      },
+      "title": "IntRange",
+      "type": "object",
+      "x-format-version": "1.20.50"
+    },
+    "Item Descriptor": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      ],
+      "title": "Item Descriptor",
+      "x-format-version": "1.20.50"
+    },
+    "ItemCooldownType": {
+      "enum": [
+        "use",
+        "attack"
+      ],
+      "title": "ItemCooldownType",
+      "type": "string",
+      "x-enum-binary-value": [
+        0,
+        1
+      ],
+      "x-format-version": "1.20.50",
+      "x-underlying-type": "uint8"
+    },
+    "ItemTexture Reference": {
+      "title": "ItemTexture Reference",
+      "type": "string",
+      "x-format-version": "legacy"
+    },
+    "LevelSoundEvent": {
+      "enum": [
+        "item.use.on",
+        "hit",
+        "step",
+        "step.baby",
+        "fly",
+        "jump",
+        "jump.prevent",
+        "break",
+        "place",
+        "heavy.step",
+        "gallop",
+        "fall",
+        "hurt",
+        "hurt.baby",
+        "hurt.in.water",
+        "death",
+        "death.baby",
+        "death.in.water",
+        "death.to.zombie",
+        "ambient",
+        "ambient.baby",
+        "ambient.in.water",
+        "ambient.in.air",
+        "ambient.tame",
+        "ambient.pollinate",
+        "breathe",
+        "mad",
+        "boost",
+        "bow",
+        "squish.big",
+        "squish.small",
+        "fall.big",
+        "fall.small",
+        "splash",
+        "fizz",
+        "flap",
+        "swim",
+        "drink",
+        "drink.honey",
+        "drink.milk",
+        "eat",
+        "takeoff",
+        "shake",
+        "plop",
+        "land",
+        "saddle",
+        "armor",
+        "mob.armor_stand.place",
+        "add.chest",
+        "throw",
+        "attack",
+        "attack.nodamage",
+        "attack.strong",
+        "warn",
+        "shear",
+        "milk",
+        "thunder",
+        "explode",
+        "fire",
+        "ignite",
+        "fuse",
+        "stare",
+        "spawn",
+        "born",
+        "shoot",
+        "break.block",
+        "launch",
+        "blast",
+        "large.blast",
+        "twinkle",
+        "remedy",
+        "unfect",
+        "convert_to_drowned",
+        "levelup",
+        "bow.hit",
+        "bullet.hit",
+        "extinguish.fire",
+        "item.fizz",
+        "chest.open",
+        "chest.closed",
+        "shulkerbox.open",
+        "shulkerbox.closed",
+        "enderchest.open",
+        "enderchest.closed",
+        "power.on",
+        "power.off",
+        "attach",
+        "detach",
+        "deny",
+        "tripod",
+        "pop",
+        "drop.slot",
+        "note",
+        "thorns",
+        "piston.in",
+        "piston.out",
+        "portal",
+        "water",
+        "lava.pop",
+        "lava",
+        "beacon.activate",
+        "beacon.ambient",
+        "beacon.deactivate",
+        "beacon.power",
+        "conduit.activate",
+        "conduit.ambient",
+        "conduit.attack",
+        "conduit.deactivate",
+        "conduit.short",
+        "bubble.pop",
+        "bubble.up",
+        "bubble.upinside",
+        "bubble.down",
+        "bubble.downinside",
+        "burp",
+        "bucket.fill.water",
+        "bucket.empty.water",
+        "bucket.fill.lava",
+        "bucket.empty.lava",
+        "bucket.fill.fish",
+        "bucket.empty.fish",
+        "armor.equip_chain",
+        "armor.equip_diamond",
+        "armor.equip_elytra",
+        "armor.equip_generic",
+        "armor.equip_gold",
+        "armor.equip_iron",
+        "armor.equip_leather",
+        "armor.equip_netherite",
+        "record.13",
+        "record.cat",
+        "record.blocks",
+        "record.chirp",
+        "record.creator",
+        "record.creator_music_box",
+        "record.far",
+        "record.mall",
+        "record.mellohi",
+        "record.stal",
+        "record.strad",
+        "record.ward",
+        "record.11",
+        "record.wait",
+        "record.null",
+        "record.pigstep",
+        "record.precipice",
+        "record.relic",
+        "record.otherside",
+        "record.5",
+        "record.tears",
+        "record.lava_chicken",
+        "flop",
+        "elderguardian.curse",
+        "teleport",
+        "shulker.open",
+        "shulker.close",
+        "mob.warning",
+        "mob.warning.baby",
+        "haggle",
+        "haggle.yes",
+        "haggle.no",
+        "haggle.idle",
+        "disappeared",
+        "reappeared",
+        "chorusgrow",
+        "chorusdeath",
+        "glass",
+        "potion.brewed",
+        "cast.spell",
+        "prepare.attack",
+        "prepare.summon",
+        "prepare.wololo",
+        "fang",
+        "charge",
+        "camera.take_picture",
+        "leashknot.break",
+        "leashknot.place",
+        "growl",
+        "whine",
+        "pant",
+        "purr",
+        "purreow",
+        "death.min.volume",
+        "death.mid.volume",
+        "imitate.blaze",
+        "imitate.cave_spider",
+        "imitate.creeper",
+        "imitate.elder_guardian",
+        "imitate.ender_dragon",
+        "imitate.enderman",
+        "imitate.endermite",
+        "imitate.evocation_illager",
+        "imitate.ghast",
+        "imitate.husk",
+        "imitate.magma_cube",
+        "imitate.polar_bear",
+        "imitate.shulker",
+        "imitate.silverfish",
+        "imitate.skeleton",
+        "imitate.slime",
+        "imitate.spider",
+        "imitate.stray",
+        "imitate.vex",
+        "imitate.vindication_illager",
+        "imitate.witch",
+        "imitate.wither",
+        "imitate.wither_skeleton",
+        "imitate.wolf",
+        "imitate.zombie",
+        "imitate.zombie_pigman",
+        "imitate.zombie_villager",
+        "block.end_portal_frame.fill",
+        "block.end_portal.spawn",
+        "random.anvil_use",
+        "bottle.dragonbreath",
+        "balloonpop",
+        "sparkler.active",
+        "item.trident.hit",
+        "item.trident.hit_ground",
+        "item.trident.return",
+        "item.trident.riptide_1",
+        "item.trident.riptide_2",
+        "item.trident.riptide_3",
+        "item.trident.throw",
+        "item.trident.thunder",
+        "block.fletching_table.use",
+        "elemconstruct.open",
+        "icebomb.hit",
+        "lt.reaction.icebomb",
+        "lt.reaction.bleach",
+        "lt.reaction.epaste",
+        "lt.reaction.epaste2",
+        "lt.reaction.fertilizer",
+        "lt.reaction.fireball",
+        "lt.reaction.mgsalt",
+        "lt.reaction.miscfire",
+        "lt.reaction.fire",
+        "lt.reaction.miscexplosion",
+        "lt.reaction.miscmystical",
+        "lt.reaction.miscmystical2",
+        "lt.reaction.product",
+        "sparkler.use",
+        "glowstick.use",
+        "block.turtle_egg.break",
+        "block.turtle_egg.crack",
+        "block.turtle_egg.hatch",
+        "block.turtle_egg.attack",
+        "block.sniffer_egg.crack",
+        "block.sniffer_egg.hatch",
+        "block.frog_spawn.hatch",
+        "block.frog_spawn.break",
+        "swoop",
+        "presneeze",
+        "sneeze",
+        "scared",
+        "ambient.aggressive",
+        "ambient.worried",
+        "cant_breed",
+        "block.scaffolding.climb",
+        "block.bamboo_sapling.place",
+        "crossbow.loading.start",
+        "crossbow.loading.middle",
+        "crossbow.loading.end",
+        "crossbow.shoot",
+        "crossbow.quick_charge.start",
+        "crossbow.quick_charge.middle",
+        "crossbow.quick_charge.end",
+        "item.shield.block",
+        "portal.travel",
+        "item.book.put",
+        "block.grindstone.use",
+        "block.bell.hit",
+        "block.campfire.crackle",
+        "block.sweet_berry_bush.hurt",
+        "block.sweet_berry_bush.pick",
+        "block.stonecutter.use",
+        "block.cartography_table.use",
+        "block.composter.empty",
+        "block.composter.fill",
+        "block.composter.fill_success",
+        "block.composter.ready",
+        "roar",
+        "stun",
+        "block.barrel.open",
+        "block.barrel.close",
+        "raid.horn",
+        "ui.stonecutter.take_result",
+        "ui.cartography_table.take_result",
+        "ui.loom.take_result",
+        "block.smoker.smoke",
+        "block.blastfurnace.fire_crackle",
+        "block.smithing_table.use",
+        "block.loom.use",
+        "ambient.in.raid",
+        "screech",
+        "sleep",
+        "block.furnace.lit",
+        "convert_mooshroom",
+        "milk_suspiciously",
+        "celebrate",
+        "block.beehive.enter",
+        "block.beehive.exit",
+        "block.beehive.shear",
+        "block.beehive.work",
+        "block.beehive.drip",
+        "ambient.cave",
+        "angry",
+        "retreat",
+        "converted_to_zombified",
+        "step_lava",
+        "tempt",
+        "panic",
+        "admire",
+        "particle.soul_escape.quiet",
+        "particle.soul_escape.loud",
+        "respawn_anchor.charge",
+        "respawn_anchor.deplete",
+        "respawn_anchor.set_spawn",
+        "respawn_anchor.ambient",
+        "ambient.crimson_forest.mood",
+        "ambient.warped_forest.mood",
+        "ambient.soulsand_valley.mood",
+        "ambient.nether_wastes.mood",
+        "ambient.crimson_forest.additions",
+        "ambient.warped_forest.additions",
+        "ambient.soulsand_valley.additions",
+        "ambient.nether_wastes.additions",
+        "ambient.basalt_deltas.additions",
+        "ambient.crimson_forest.loop",
+        "ambient.warped_forest.loop",
+        "ambient.soulsand_valley.loop",
+        "ambient.nether_wastes.loop",
+        "ambient.basalt_deltas.loop",
+        "lodestone_compass.link_compass_to_lodestone",
+        "ambient.basalt_deltas.mood",
+        "power.on.sculk_sensor",
+        "power.off.sculk_sensor",
+        "smithing_table.use",
+        "default",
+        "lay_egg",
+        "lay_spawn",
+        "bucket.fill.powder_snow",
+        "bucket.empty.powder_snow",
+        "cauldron_drip.water.pointed_dripstone",
+        "cauldron_drip.lava.pointed_dripstone",
+        "tilt_down.big_dripleaf",
+        "tilt_up.big_dripleaf",
+        "drip.water.pointed_dripstone",
+        "pick_berries.cave_vines",
+        "drip.lava.pointed_dripstone",
+        "copper.wax.on",
+        "copper.wax.off",
+        "scrape",
+        "item.spyglass.use",
+        "item.spyglass.stop_using",
+        "chime.amethyst_block",
+        "mob.player.hurt_drown",
+        "mob.player.hurt_on_fire",
+        "mob.player.hurt_freeze",
+        "ambient.screamer",
+        "hurt.screamer",
+        "death.screamer",
+        "milk.screamer",
+        "jump_to_block",
+        "pre_ram",
+        "pre_ram.screamer",
+        "ram_impact",
+        "ram_impact.screamer",
+        "squid.ink_squirt",
+        "glow_squid.ink_squirt",
+        "convert_to_stray",
+        "cake.add_candle",
+        "extinguish.candle",
+        "ambient.candle",
+        "block.click",
+        "block.click.fail",
+        "block.sculk_catalyst.bloom",
+        "block.sculk_shrieker.shriek",
+        "nearby_close",
+        "nearby_closer",
+        "nearby_closest",
+        "agitated",
+        "listening",
+        "heartbeat",
+        "tongue",
+        "item_given",
+        "item_taken",
+        "item_thrown",
+        "irongolem.crack",
+        "irongolem.repair",
+        "horn_break",
+        "horn_call0",
+        "horn_call1",
+        "horn_call2",
+        "horn_call3",
+        "horn_call4",
+        "horn_call5",
+        "horn_call6",
+        "horn_call7",
+        "imitate.warden",
+        "listening_angry",
+        "sonic_boom",
+        "sonic_charge",
+        "convert_to_frog",
+        "block.sculk.spread",
+        "charge.sculk",
+        "block.sculk_sensor.place",
+        "block.sculk_shrieker.place",
+        "block.enchanting_table.use",
+        "bundle.drop_contents",
+        "bundle.insert",
+        "bundle.insert_fail",
+        "bundle.remove_one",
+        "step_sand",
+        "dash_ready",
+        "pressure_plate.click_off",
+        "pressure_plate.click_on",
+        "button.click_off",
+        "button.click_on",
+        "door.open",
+        "door.close",
+        "trapdoor.open",
+        "trapdoor.close",
+        "fence_gate.open",
+        "fence_gate.close",
+        "insert",
+        "pickup",
+        "insert_enchanted",
+        "pickup_enchanted",
+        "shatter_pot",
+        "break_pot",
+        "brush",
+        "brush_completed",
+        "block.sign.waxed_interact_fail",
+        "note.bass",
+        "pumpkin.carve",
+        "mob.husk.convert_to_zombie",
+        "mob.pig.death",
+        "mob.hoglin.converted_to_zombified",
+        "ambient.underwater.enter",
+        "ambient.underwater.exit",
+        "bottle.fill",
+        "bottle.empty",
+        "block.decorated_pot.insert",
+        "block.decorated_pot.insert_fail",
+        "crafter.craft",
+        "crafter.fail",
+        "crafter.disable_slot",
+        "block.copper_bulb.turn_on",
+        "block.copper_bulb.turn_off",
+        "breeze_wind_charge.burst",
+        "imitate.breeze",
+        "trial_spawner.open_shutter",
+        "trial_spawner.detect_player",
+        "trial_spawner.close_shutter",
+        "trial_spawner.spawn_mob",
+        "trial_spawner.eject_item",
+        "trial_spawner.ambient",
+        "mob.armadillo.brush",
+        "mob.armadillo.scute_drop",
+        "armor.equip_wolf",
+        "armor.unequip_wolf",
+        "reflect",
+        "vault.open_shutter",
+        "vault.close_shutter",
+        "vault.eject_item",
+        "vault.insert_item",
+        "vault.insert_item_fail",
+        "vault.ambient",
+        "vault.activate",
+        "vault.deactivate",
+        "hurt.reduced",
+        "wind_charge.burst",
+        "armor.break_wolf",
+        "armor.crack_wolf",
+        "armor.repair_wolf",
+        "mace.smash_air",
+        "mace.smash_ground",
+        "mace.heavy_smash_ground",
+        "trial_spawner.charge_activate",
+        "trial_spawner.ambient_ominous",
+        "apply_effect.bad_omen",
+        "apply_effect.raid_omen",
+        "apply_effect.trial_omen",
+        "ominous_item_spawner.spawn_item",
+        "ominous_bottle.end_use",
+        "ominous_item_spawner.spawn_item_begin",
+        "ominous_item_spawner.about_to_spawn_item",
+        "imitate.bogged",
+        "vault.reject_rewarded_player",
+        "imitate.drowned",
+        "sponge.absorb",
+        "imitate.creaking",
+        "block.creaking_heart.trail",
+        "creaking_heart_spawn",
+        "activate",
+        "deactivate",
+        "freeze",
+        "unfreeze",
+        "open",
+        "open_long",
+        "close",
+        "close_long",
+        "imitate.phantom",
+        "imitate.zoglin",
+        "imitate.guardian",
+        "imitate.ravager",
+        "imitate.pillager",
+        "place_in_water",
+        "state_change",
+        "imitate.happy_ghast",
+        "armor.unequip_generic",
+        "ambient.weather.the_end_light_flash",
+        "lead.leash",
+        "lead.unleash",
+        "lead.break",
+        "unsaddle",
+        "armor.equip_copper",
+        "place_item",
+        "single_swap",
+        "multi_swap",
+        "item.enchant.lunge1",
+        "item.enchant.lunge2",
+        "item.enchant.lunge3",
+        "attack.critical",
+        "item.spear.attack_hit",
+        "item.spear.attack_miss",
+        "item.wooden_spear.attack_hit",
+        "item.wooden_spear.attack_miss",
+        "imitate.parched",
+        "imitate.camel_husk",
+        "item.spear.use",
+        "item.wooden_spear.use",
+        "saddle_in_water",
+        "item.stone_spear.attack_hit",
+        "item.iron_spear.attack_hit",
+        "item.copper_spear.attack_hit",
+        "item.golden_spear.attack_hit",
+        "item.diamond_spear.attack_hit",
+        "item.netherite_spear.attack_hit",
+        "item.stone_spear.attack_miss",
+        "item.iron_spear.attack_miss",
+        "item.copper_spear.attack_miss",
+        "item.golden_spear.attack_miss",
+        "item.diamond_spear.attack_miss",
+        "item.netherite_spear.attack_miss",
+        "item.stone_spear.use",
+        "item.iron_spear.use",
+        "item.copper_spear.use",
+        "item.golden_spear.use",
+        "item.diamond_spear.use",
+        "item.netherite_spear.use",
+        "pause_growth",
+        "reset_growth",
+        "pushed_by_player",
+        "bounce",
+        "slime_landing",
+        "absorb_block",
+        "eject_block",
+        "geyser_eruption_start",
+        "geyser_eruption_active",
+        "record.bounce",
+        "bucket.fill.land_animal",
+        "bucket.empty.land_animal",
+        "geyser_continuous_eruption_start",
+        "geyser_continuous_eruption_active",
+        "mount",
+        "dismount",
+        "straw_bed.break_leave",
+        "convert_to_frostbite",
+        "convert_to_zombie",
+        "crack",
+        "ice_ball.throw",
+        "record.flurry",
+        "imitate.frostbite",
+        "undefined"
+      ],
+      "title": "LevelSoundEvent",
+      "type": "string",
+      "x-enum-binary-value": [
+        0,
+        1,
+        2,
+        221,
+        3,
+        4,
+        287,
+        5,
+        6,
+        7,
+        8,
+        9,
+        17,
+        219,
+        18,
+        14,
+        220,
+        15,
+        16,
+        10,
+        11,
+        12,
+        492,
+        242,
+        288,
+        13,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        294,
+        432,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        223,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        211,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        216,
+        214,
+        217,
+        215,
+        218,
+        89,
+        90,
+        92,
+        91,
+        93,
+        212,
+        213,
+        94,
+        95,
+        100,
+        96,
+        97,
+        98,
+        99,
+        317,
+        101,
+        102,
+        103,
+        104,
+        527,
+        528,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        314,
+        529,
+        469,
+        371,
+        439,
+        555,
+        562,
+        114,
+        115,
+        118,
+        119,
+        120,
+        116,
+        117,
+        121,
+        122,
+        123,
+        124,
+        430,
+        431,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        137,
+        136,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        190,
+        210,
+        178,
+        185,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        187,
+        188,
+        189,
+        191,
+        192,
+        193,
+        194,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        224,
+        225,
+        226,
+        228,
+        466,
+        467,
+        433,
+        435,
+        238,
+        240,
+        241,
+        243,
+        252,
+        253,
+        254,
+        244,
+        239,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        255,
+        177,
+        256,
+        257,
+        258,
+        259,
+        262,
+        263,
+        265,
+        264,
+        266,
+        267,
+        268,
+        269,
+        260,
+        261,
+        270,
+        271,
+        272,
+        276,
+        275,
+        277,
+        278,
+        279,
+        280,
+        273,
+        274,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        290,
+        291,
+        293,
+        292,
+        289,
+        295,
+        302,
+        296,
+        297,
+        299,
+        300,
+        301,
+        298,
+        312,
+        313,
+        308,
+        309,
+        310,
+        311,
+        307,
+        303,
+        304,
+        305,
+        327,
+        323,
+        324,
+        325,
+        326,
+        322,
+        318,
+        319,
+        320,
+        321,
+        315,
+        306,
+        328,
+        329,
+        316,
+        186,
+        227,
+        434,
+        330,
+        331,
+        332,
+        333,
+        337,
+        338,
+        334,
+        336,
+        335,
+        339,
+        340,
+        341,
+        345,
+        346,
+        347,
+        342,
+        343,
+        344,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        375,
+        376,
+        372,
+        428,
+        429,
+        438,
+        373,
+        374,
+        377,
+        383,
+        384,
+        385,
+        386,
+        387,
+        388,
+        389,
+        390,
+        426,
+        427,
+        436,
+        437,
+        440,
+        379,
+        380,
+        381,
+        382,
+        442,
+        445,
+        446,
+        533,
+        447,
+        443,
+        444,
+        448,
+        449,
+        450,
+        451,
+        452,
+        453,
+        454,
+        455,
+        456,
+        457,
+        458,
+        459,
+        460,
+        461,
+        464,
+        465,
+        462,
+        463,
+        468,
+        470,
+        471,
+        472,
+        473,
+        474,
+        475,
+        476,
+        477,
+        478,
+        481,
+        482,
+        479,
+        480,
+        483,
+        490,
+        491,
+        493,
+        494,
+        484,
+        486,
+        488,
+        487,
+        485,
+        489,
+        495,
+        496,
+        497,
+        498,
+        499,
+        500,
+        501,
+        502,
+        503,
+        504,
+        505,
+        506,
+        507,
+        508,
+        509,
+        512,
+        511,
+        513,
+        514,
+        515,
+        520,
+        516,
+        517,
+        523,
+        524,
+        525,
+        518,
+        519,
+        521,
+        526,
+        510,
+        530,
+        531,
+        534,
+        532,
+        536,
+        537,
+        538,
+        539,
+        540,
+        541,
+        542,
+        543,
+        544,
+        545,
+        546,
+        547,
+        548,
+        549,
+        550,
+        551,
+        552,
+        553,
+        554,
+        556,
+        557,
+        558,
+        559,
+        560,
+        561,
+        563,
+        564,
+        565,
+        566,
+        567,
+        568,
+        569,
+        570,
+        571,
+        572,
+        573,
+        574,
+        575,
+        576,
+        577,
+        578,
+        579,
+        580,
+        581,
+        582,
+        583,
+        584,
+        585,
+        586,
+        587,
+        588,
+        589,
+        590,
+        591,
+        592,
+        593,
+        594,
+        595,
+        596,
+        597,
+        598,
+        599,
+        600,
+        601,
+        602,
+        603,
+        604,
+        605,
+        606,
+        607,
+        608,
+        609,
+        610,
+        611,
+        612,
+        613,
+        614,
+        615,
+        616,
+        617,
+        618,
+        619,
+        620
+      ],
+      "x-format-version": "1.20.50",
+      "x-underlying-type": "uint32"
+    },
+    "Molang expression": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/Molang string"
+        },
+        {
+          "type": "number",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "float"
+        }
+      ],
+      "title": "Molang expression",
+      "x-format-version": "legacy"
+    },
+    "Molang expression (object representation)": {
+      "properties": {
+        "expression": {
+          "type": "string",
+          "x-ordinal-index": 0
+        },
+        "version": {
+          "type": "integer",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "int16"
+        }
+      },
+      "required": [
+        "expression",
+        "version"
+      ],
+      "title": "Molang expression (object representation)",
+      "type": "object",
+      "x-format-version": "legacy"
+    },
+    "Molang string": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/definitions/Molang expression (object representation)"
+        }
+      ],
+      "title": "Molang string",
+      "x-format-version": "legacy"
+    },
+    "ParticleType": {
+      "enum": [
+        "none",
+        "bubble",
+        "bubblemanual",
+        "crit",
+        "blockforcefield",
+        "smoke",
+        "explode",
+        "evaporation",
+        "flame",
+        "candleflame",
+        "lava",
+        "largesmoke",
+        "reddust",
+        "risingborderdust",
+        "iconcrack",
+        "snowballpoof",
+        "largeexplode",
+        "hugeexplosion",
+        "breezewindexplosion",
+        "mobflame",
+        "heart",
+        "terrain",
+        "townaura",
+        "portal",
+        "watersplash",
+        "watersplashmanual",
+        "waterwake",
+        "dripwater",
+        "driplava",
+        "driphoney",
+        "stalactitedripwater",
+        "stalactitedriplava",
+        "fallingdust",
+        "mobspell",
+        "mobspellambient",
+        "mobspellinstantaneous",
+        "ink",
+        "slime",
+        "rainsplash",
+        "villagerangry",
+        "villagerhappy",
+        "enchantingtable",
+        "trackingemitter",
+        "note",
+        "witchspell",
+        "carrotboost",
+        "mobappearance",
+        "endrod",
+        "dragonbreath",
+        "spit",
+        "totem",
+        "food",
+        "fireworksstarter",
+        "fireworks",
+        "fireworksoverlay",
+        "balloongas",
+        "coloredflame",
+        "sparkler",
+        "conduit",
+        "bubblecolumnup",
+        "bubblecolumndown",
+        "sneeze",
+        "shulkerbullet",
+        "bleach",
+        "dragondestroyblock",
+        "myceliumdust",
+        "fallingborderdust",
+        "campfiresmoke",
+        "campfiresmoketall",
+        "dragonbreathfire",
+        "dragonbreathtrail",
+        "soul",
+        "obsidiantear",
+        "portalreverse",
+        "snowflake",
+        "wax",
+        "electricspark",
+        "shriek",
+        "sculksoul",
+        "sonicexplosion",
+        "dustplume",
+        "whitesmoke",
+        "vaultconnection",
+        "windexplosion",
+        "wolfarmorcrack",
+        "creakingcrumble",
+        "paleoakleaves",
+        "eyeblossomopen",
+        "eyeblossomclose",
+        "blueflame",
+        "greenflame",
+        "pausemobgrowth",
+        "resetmobgrowth",
+        "sulfurcube",
+        "orangepoplarleaves",
+        "redpoplarleaves",
+        "yellowpoplarleaves",
+        "iceballbreak"
+      ],
+      "title": "ParticleType",
+      "type": "string",
+      "x-enum-binary-value": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        73,
+        74,
+        75,
+        76,
+        81,
+        82,
+        83,
+        84,
+        85,
+        88,
+        89,
+        90,
+        90,
+        92,
+        94,
+        95,
+        96,
+        97,
+        72,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "x-format-version": "legacy",
+      "x-underlying-type": "int32"
+    },
+    "Repair": {
+      "oneOf": [
+        {
+          "items": {
+            "$ref": "#/definitions/Item Descriptor"
+          },
+          "type": "array"
+        },
+        {
+          "properties": {
+            "items": {
+              "description": "Items that may be used to repair an item.",
+              "items": {
+                "$ref": "#/definitions/Item Descriptor"
+              },
+              "type": "array",
+              "x-ordinal-index": 0
+            },
+            "repair_amount": {
+              "$ref": "#/definitions/Molang expression",
+              "default": "",
+              "description": "How much the item is repaired.",
+              "x-ordinal-index": 1
+            }
+          },
+          "required": [
+            "items"
+          ],
+          "type": "object"
+        }
+      ],
+      "title": "Repair",
+      "x-format-version": "1.20.50"
+    },
+    "SoundEventName": {
+      "title": "SoundEventName",
+      "type": "string",
+      "x-format-version": "1.26.50"
+    },
+    "StartUsing": {
+      "enum": [
+        "if_first",
+        "always"
+      ],
+      "title": "StartUsing",
+      "type": "string",
+      "x-enum-binary-value": [
+        0,
+        1
+      ],
+      "x-format-version": "1.26.30",
+      "x-underlying-type": "uint8"
+    },
+    "compound_proxy": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "x-underlying-type": "int32"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "boolean",
+          "x-underlying-type": "boolean"
+        }
+      ],
+      "title": "compound_proxy",
+      "x-format-version": "1.20.50"
+    },
+    "item minecraft:projectile": {
+      "description": "Projectile items shoot out, like an arrow.",
+      "properties": {
+        "minimum_critical_power": {
+          "default": -1,
+          "description": "Specifies the minimum launch power a player must reach for the projectile to critically hit. Negative values disable critical hits.",
+          "type": "number",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "float"
+        },
+        "projectile_entity": {
+          "$ref": "#/definitions/Entity Reference",
+          "description": "Which entity is to be fired as a projectile.",
+          "minLength": 0,
+          "pattern": "^(?:\\w+(?:\\.\\w+)*:(?=\\w))?(?:\\w+(?:\\.\\w+)*)(?:<((?:\\w+(?:\\.\\w+)*:(?=\\w))?\\w+(?:\\.\\w+)*)*>)?$",
+          "x-ordinal-index": 1
+        }
+      },
+      "required": [
+        "projectile_entity"
+      ],
+      "title": "item minecraft:projectile",
+      "type": "object",
+      "x-format-version": "1.26.70"
+    },
+    "minecraft:allow_off_hand": {
+      "description": "The allow_off_hand component determines whether the item can be placed in the off hand slot of the inventory.",
+      "oneOf": [
+        {
+          "type": "boolean",
+          "x-underlying-type": "boolean"
+        },
+        {
+          "properties": {
+            "value": {
+              "default": false,
+              "description": "Determines whether the item can be placed in the off hand slot.",
+              "type": "boolean",
+              "x-ordinal-index": 0,
+              "x-underlying-type": "boolean"
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "title": "minecraft:allow_off_hand",
+      "x-format-version": "1.20.50"
+    },
+    "minecraft:block_placer": {
+      "description": "Items with the block_placer component will place a block when used. \nThis component can also be used instead of the \"minecraft:icon\" component to render the referenced block as the item icon.",
+      "properties": {
+        "aligned_placement": {
+          "default": false,
+          "description": "If true, block placement through this item will be aligned while holding the interaction button down. Defaults to false.",
+          "type": "boolean",
+          "x-ordinal-index": 3,
+          "x-underlying-type": "boolean"
+        },
+        "block": {
+          "$ref": "#/definitions/Block Reference",
+          "description": "Defines the block that will be placed.",
+          "x-ordinal-index": 0
+        },
+        "replace_block_item": {
+          "default": false,
+          "description": "If true, the item will be registered as the item for this block. This item will be returned by default when the block is broken/picked. Note: the identifier for this item must match the block's identifier for this field to be valid. Defaults to false.",
+          "type": "boolean",
+          "x-ordinal-index": 2,
+          "x-underlying-type": "boolean"
+        },
+        "use_on": {
+          "default": [],
+          "description": "List of block descriptors of the blocks that this item can be used on. If left empty, all blocks will be allowed.",
+          "items": {
+            "$ref": "#/definitions/Block Descriptor"
+          },
+          "maxItems": 256,
+          "type": "array",
+          "x-ordinal-index": 1,
+          "x-unique-values": true
+        }
+      },
+      "required": [
+        "block"
+      ],
+      "title": "minecraft:block_placer",
+      "type": "object",
+      "x-format-version": "1.26.30"
+    },
+    "minecraft:bundle_interaction": {
+      "description": "[EXPERIMENTAL] Adds bundle-specific interactions and tooltip to the item. Requires a \"minecraft:storage_item\" component.",
+      "properties": {
+        "num_viewable_slots": {
+          "default": 12,
+          "description": "The maximum number of slots in the bundle viewable by the plater. Can be from 1 to 64. Default is 12.",
+          "maximum": 64,
+          "minimum": 1,
+          "type": "integer",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "int32"
+        }
+      },
+      "title": "minecraft:bundle_interaction",
+      "type": "object",
+      "x-format-version": "1.26.30"
+    },
+    "minecraft:can_destroy_in_creative": {
+      "description": "The can_destroy_in_creative component determines if the item can be used by a player to break blocks when in creative mode.",
+      "oneOf": [
+        {
+          "type": "boolean",
+          "x-underlying-type": "boolean"
+        },
+        {
+          "properties": {
+            "value": {
+              "default": false,
+              "description": "Determines whether the item can be used to destroy blocks while in creative mode.",
+              "type": "boolean",
+              "x-ordinal-index": 0,
+              "x-underlying-type": "boolean"
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "title": "minecraft:can_destroy_in_creative",
+      "x-format-version": "1.20.50"
+    },
+    "minecraft:compostable": {
+      "description": "Specifies that an item is compostable and provides the chance of creating a composting layer in the composter",
+      "properties": {
+        "composting_chance": {
+          "description": "The chance of this item to create a layer upon composting with the composter. Valid value range is 1 - 100 inclusive",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "int8"
+        }
+      },
+      "required": [
+        "composting_chance"
+      ],
+      "title": "minecraft:compostable",
+      "type": "object",
+      "x-format-version": "1.26.30"
+    },
+    "minecraft:cooldown": {
+      "description": "Adds a cooldown to the item so that, after performing an action of the specified \"type\", all items with a \"minecraft:cooldown\" component in the same \"category\" become unable to perform that same type of action for the number of seconds defined in \"duration\".",
+      "properties": {
+        "category": {
+          "description": "All items sharing the same \"category\" are put on cooldown when an action of the specified \"type\" is performed.",
+          "type": "string",
+          "x-ordinal-index": 0
+        },
+        "duration": {
+          "description": "Duration of the cooldown, in seconds, before the item can perform an action of the specified \"type\" again.",
+          "type": "number",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "float"
+        },
+        "type": {
+          "$ref": "#/definitions/ItemCooldownType",
+          "default": "use",
+          "description": "The type of action the cooldown applies to. Options are mutually exclusive, so cooldown for one type of action does not affect the others. Values: \"use\" (when using an item), \"attack\" (when attack with an item).",
+          "x-ordinal-index": 2,
+          "x-underlying-type": "uint8"
+        }
+      },
+      "required": [
+        "category",
+        "duration"
+      ],
+      "title": "minecraft:cooldown",
+      "type": "object",
+      "x-format-version": "1.20.50"
+    },
+    "minecraft:damage": {
+      "description": "The damage component determines how much extra damage the item does on attack.",
+      "oneOf": [
+        {
+          "maximum": 32767,
+          "minimum": 0,
+          "type": "integer",
+          "x-underlying-type": "int16"
+        },
+        {
+          "properties": {
+            "value": {
+              "default": 0,
+              "description": "Specifies how much extra damage the item does, must be a positive number.",
+              "maximum": 32767,
+              "minimum": 0,
+              "type": "integer",
+              "x-ordinal-index": 0,
+              "x-underlying-type": "int16"
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "title": "minecraft:damage",
+      "x-format-version": "1.26.30"
+    },
+    "minecraft:damage_absorption": {
+      "description": "It allows an item to absorb damage that would otherwise be dealt to its wearer. For this to happen, the item needs to be equipped in an armor slot. The absorbed damage reduces the item's durability, with any excess damage being ignored. Because of this, the item also needs a `minecraft:durability` component.",
+      "properties": {
+        "absorbable_causes": {
+          "description": "List of damage causes that can be absorbed by the item. By default, no damage cause is absorbed.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "x-ordinal-index": 0
+        }
+      },
+      "required": [
+        "absorbable_causes"
+      ],
+      "title": "minecraft:damage_absorption",
+      "type": "object",
+      "x-format-version": "1.26.30"
+    },
+    "minecraft:digger": {
+      "description": "Digger item component specifies how quickly this item can dig specific blocks.",
+      "properties": {
+        "destroy_speeds": {
+          "default": [],
+          "description": "A list of blocks to dig with correlating speeds of digging.",
+          "items": {
+            "$ref": "#/definitions/BlockInfo"
+          },
+          "type": "array",
+          "x-ordinal-index": 1
+        },
+        "use_efficiency": {
+          "default": false,
+          "description": "Determines whether this item should be impacted if the efficiency enchantment is applied to it.",
+          "type": "boolean",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "boolean"
+        }
+      },
+      "title": "minecraft:digger",
+      "type": "object",
+      "x-format-version": "1.20.50"
+    },
+    "minecraft:display_name": {
+      "description": "The display_name item component specifies the text shown whenever an item's name is displayed, like in hover text.",
+      "properties": {
+        "value": {
+          "default": "",
+          "description": "Name shown for an item.",
+          "type": "string",
+          "x-ordinal-index": 0
+        }
+      },
+      "title": "minecraft:display_name",
+      "type": "object",
+      "x-format-version": "1.20.50"
+    },
+    "minecraft:durability": {
+      "description": "The durability item component specifies how much damage the item takes before breaking, and allows the item to be combined to repair or augment them.",
+      "properties": {
+        "damage_chance": {
+          "$ref": "#/definitions/IntRange",
+          "default": {
+            "max": 100,
+            "min": 100
+          },
+          "description": "Specifies the percentage chance of this item losing durability. Default is set to 100. Defined as an int range with min and max value.",
+          "x-ordinal-index": 1,
+          "x-runtime-constraint-description": "Check that the limits imposed on the range (minimum, maximum and maximum distance between values) are respected"
+        },
+        "max_durability": {
+          "description": "Max durability is the amount of damage that this item can take before breaking. This is a required parameter and has a minimum of 0.",
+          "minimum": 0,
+          "type": "integer",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "int32"
+        }
+      },
+      "required": [
+        "max_durability"
+      ],
+      "title": "minecraft:durability",
+      "type": "object",
+      "x-format-version": "1.20.50"
+    },
+    "minecraft:durability_sensor": {
+      "description": "Enables an item to emit effects when it receives damage. Because of this, the item also needs a `minecraft:durability` component.",
+      "properties": {
+        "durability_thresholds": {
+          "description": "The list of both durability thresholds and effects emitted when each threshold is met. When multiple thresholds are met, only the threshold with the lowest durability after applying the damage is considered.",
+          "items": {
+            "$ref": "#/definitions/minecraft:durability_sensor durability_threshold",
+            "description": "Defines both the durability threshold, and the effects emitted when that threshold is met."
+          },
+          "minItems": 1,
+          "type": "array",
+          "x-ordinal-index": 0
+        }
+      },
+      "required": [
+        "durability_thresholds"
+      ],
+      "title": "minecraft:durability_sensor",
+      "type": "object",
+      "x-format-version": "1.26.50"
+    },
+    "minecraft:durability_sensor durability_threshold": {
+      "description": "Defines both the durability threshold, and the effects emitted when that threshold is met.",
+      "properties": {
+        "durability": {
+          "default": 0,
+          "description": "The effects are emitted when the item durability value is less than or equal to this value.",
+          "type": "integer",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "int32"
+        },
+        "particle_type": {
+          "$ref": "#/definitions/ParticleType",
+          "default": "none",
+          "description": "Particle effect to emit when the threshold is met.",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "int32"
+        },
+        "sound_event": {
+          "$ref": "#/definitions/SoundEventName",
+          "default": "",
+          "description": "Sound effect to emit when the threshold is met. Accepts the name of any sound event defined in `sound_definitions.json`, including the built-in vanilla sound events.",
+          "x-ordinal-index": 2
+        }
+      },
+      "title": "minecraft:durability_sensor durability_threshold",
+      "type": "object",
+      "x-format-version": "1.26.50"
+    },
+    "minecraft:dyeable": {
+      "properties": {
+        "default_color": {
+          "$ref": "#/definitions/Color255RGB",
+          "default": [
+            255,
+            255,
+            255
+          ],
+          "x-ordinal-index": 0
+        }
+      },
+      "title": "minecraft:dyeable",
+      "type": "object",
+      "x-format-version": "1.26.30"
+    },
+    "minecraft:enchantable": {
+      "description": "The enchantable component specifies what enchantments can be applied to the item. Not all enchantments will have an effect on all item components.",
+      "properties": {
+        "slot": {
+          "description": "Specifies which types of enchantments can be applied. For example, `bow` would allow this item to be enchanted as if it were a bow.",
+          "pattern": "none|all|g_armor|armor_head|armor_torso|armor_feet|armor_legs|sword|bow|spear|crossbow|melee_spear|g_tool|hoe|shears|flintsteel|shield|g_digging|axe|pickaxe|shovel|fishing_rod|carrot_stick|elytra|cosmetic_head",
+          "type": "string",
+          "x-ordinal-index": 1
+        },
+        "value": {
+          "description": "Specifies the value of the enchantment (minimum of 0).",
+          "minimum": 0,
+          "type": "integer",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "int16"
+        }
+      },
+      "required": [
+        "slot",
+        "value"
+      ],
+      "title": "minecraft:enchantable",
+      "type": "object",
+      "x-format-version": "1.20.50"
+    },
+    "minecraft:entity_placer": {
+      "description": "The entity_placer item component specifies the blocks that the item can be placed on.",
+      "properties": {
+        "dispense_on": {
+          "default": [],
+          "description": "List of block descriptors of the blocks that this item can be dispensed on. If left empty, all blocks will be allowed.",
+          "items": {
+            "$ref": "#/definitions/Block Descriptor"
+          },
+          "type": "array",
+          "x-ordinal-index": 2
+        },
+        "entity": {
+          "$ref": "#/definitions/Entity Reference",
+          "default": "",
+          "description": "The entity to be placed in the world.",
+          "minLength": 0,
+          "pattern": "^(?:\\w+(?:\\.\\w+)*:(?=\\w))?(?:\\w+(?:\\.\\w+)*)(?:<((?:\\w+(?:\\.\\w+)*:(?=\\w))?\\w+(?:\\.\\w+)*)*>)?$",
+          "x-ordinal-index": 0
+        },
+        "use_on": {
+          "default": [],
+          "description": "List of block descriptors of the blocks that this item can be used on. If left empty, all blocks will be allowed.",
+          "items": {
+            "$ref": "#/definitions/Block Descriptor"
+          },
+          "type": "array",
+          "x-ordinal-index": 1
+        }
+      },
+      "title": "minecraft:entity_placer",
+      "type": "object",
+      "x-format-version": "1.20.50"
+    },
+    "minecraft:fire_resistant": {
+      "description": "Determines whether the item is immune to burning when dropped in fire or lava.",
+      "properties": {
+        "value": {
+          "default": true,
+          "description": "Determines whether the item is immune to burning when dropped in fire or lava.",
+          "type": "boolean",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "boolean"
+        }
+      },
+      "title": "minecraft:fire_resistant",
+      "type": "object",
+      "x-format-version": "1.26.30"
+    },
+    "minecraft:food": {
+      "description": "When an item has a food component, it becomes edible to the player. Must have the 'minecraft:use_duration' component in order to function properly.",
+      "properties": {
+        "can_always_eat": {
+          "default": false,
+          "description": "If true you can always eat this item (even when not hungry). Default is set to false.",
+          "type": "boolean",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "boolean"
+        },
+        "nutrition": {
+          "default": 0,
+          "description": "Value that is added to the entity's nutrition when the item is used. Default is set to 0.",
+          "type": "integer",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "int32"
+        },
+        "saturation_modifier": {
+          "default": 0.6000000238418579,
+          "description": "saturation_modifier is used in this formula: (nutrition * saturation_modifier * 2) when applying the saturation buff. Default is set to 0.6.",
+          "minimum": 0,
+          "type": "number",
+          "x-ordinal-index": 2,
+          "x-underlying-type": "float"
+        },
+        "using_converts_to": {
+          "$ref": "#/definitions/Item Descriptor",
+          "default": {},
+          "description": "When used, converts to the item specified by the string in this field. Default does not convert item.",
+          "x-ordinal-index": 3
+        }
+      },
+      "title": "minecraft:food",
+      "type": "object",
+      "x-format-version": "1.20.50"
+    },
+    "minecraft:fuel": {
+      "description": "Fuel item component allows this item to be used as fuel in a furnace to 'cook' other items.",
+      "oneOf": [
+        {
+          "minimum": 0.05000000074505806,
+          "type": "number",
+          "x-underlying-type": "float"
+        },
+        {
+          "properties": {
+            "duration": {
+              "default": 0.05000000074505806,
+              "description": "Amount of time, in seconds, this fuel will cook items.",
+              "minimum": 0.05000000074505806,
+              "type": "number",
+              "x-ordinal-index": 0,
+              "x-underlying-type": "float"
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "title": "minecraft:fuel",
+      "x-format-version": "1.20.50"
+    },
+    "minecraft:glint": {
+      "description": "The glint component determines whether the item has the enchanted glint render effect on it.",
+      "oneOf": [
+        {
+          "type": "boolean",
+          "x-underlying-type": "boolean"
+        },
+        {
+          "properties": {
+            "value": {
+              "default": false,
+              "description": "Determines whether the item has the glint effect.",
+              "type": "boolean",
+              "x-ordinal-index": 0,
+              "x-underlying-type": "boolean"
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "title": "minecraft:glint",
+      "x-format-version": "1.20.50"
+    },
+    "minecraft:hand_equipped": {
+      "description": "The hand_equipped component determines if an item is rendered like a tool while it is in a player's hand.",
+      "oneOf": [
+        {
+          "type": "boolean",
+          "x-underlying-type": "boolean"
+        },
+        {
+          "properties": {
+            "value": {
+              "default": false,
+              "description": "Determines whether the item is rendered like a tool while in the player's hand.",
+              "type": "boolean",
+              "x-ordinal-index": 0,
+              "x-underlying-type": "boolean"
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "title": "minecraft:hand_equipped",
+      "x-format-version": "1.20.50"
+    },
+    "minecraft:hover_text_color": {
+      "description": "The hover_text_color component specifies the color of the item name when the players hovers the cursor over the item.",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "properties": {
+            "value": {
+              "default": "",
+              "description": "Specifies the color of the item's hover text.",
+              "type": "string",
+              "x-ordinal-index": 0
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "title": "minecraft:hover_text_color",
+      "x-format-version": "1.20.50"
+    },
+    "minecraft:icon v1.21.80": {
+      "description": "Icon item component determines which icon graphic will be used to represent the item in the UI and elsewhere.",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "properties": {
+            "textures": {
+              "additionalProperties": {
+                "$ref": "#/definitions/ItemTexture Reference"
+              },
+              "default": {},
+              "description": "This map contains the different textures that can be used for the item's icon. Default will contain the actual icon texture. Armor trim textures and palettes and bundle open textures can be specified here too. The icon textures are the keys from the resource_pack/textures/item_texture.json 'texture_data' object associated with the texture file.",
+              "type": "object",
+              "x-ordinal-index": 0
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "title": "minecraft:icon v1.21.80",
+      "x-format-version": "1.26.30"
+    },
+    "minecraft:interact_button": {
+      "description": "This component is a boolean or string that determines if the interact button is shown in touch controls and what text is displayed on the button. When set as true, default \"Use Item\" text will be displayed.",
+      "oneOf": [
+        {
+          "type": "boolean",
+          "x-underlying-type": "boolean"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "title": "minecraft:interact_button",
+      "x-format-version": "1.20.50"
+    },
+    "minecraft:kinetic_weapon": {
+      "description": "Allows an item to deal kinetic damage and its effects. This happens every tick while in use, in a straight line along the user's view vector, with damage computed based on both the user's and the target's velocity projected onto the view vector (via a dot product). The more the user and target move toward each other, and the more this movement is aligned with the user's view vector, the higher the damage. After \"damage_multiplier\" and \"damage_modifier\" are applied, the resulting damage is floored to the nearest lower integer.",
+      "properties": {
+        "creative_reach": {
+          "$ref": "#/definitions/FloatRange",
+          "description": "Defines the reach used when the user is in Creative Mode. Defaults to \"reach\" if unspecified.",
+          "x-ordinal-index": 2
+        },
+        "damage_conditions": {
+          "$ref": "#/definitions/minecraft:kinetic_weapon kinetic_effect_conditions",
+          "description": "Conditions that need to be satisfied for damage to be applied. If not specified, damage is not applied.",
+          "x-ordinal-index": 4
+        },
+        "damage_modifier": {
+          "default": 0,
+          "description": "Value added to the the scaled dot product (after applying \"damage_multiplier\").",
+          "type": "number",
+          "x-ordinal-index": 8,
+          "x-underlying-type": "float"
+        },
+        "damage_multiplier": {
+          "default": 1,
+          "description": "Value multiplied to sum of the dot products of the user and target's velocity vectors projected onto the view vector.",
+          "type": "number",
+          "x-ordinal-index": 7,
+          "x-underlying-type": "float"
+        },
+        "delay": {
+          "default": 0,
+          "description": "Time, in ticks, after which kinetic damage and its effects start being applied.",
+          "type": "integer",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "int16"
+        },
+        "dismount_conditions": {
+          "$ref": "#/definitions/minecraft:kinetic_weapon kinetic_effect_conditions",
+          "description": "Conditions that need to be satisfied for riders to be dismounted. If not specified, riders cannot be dismounted.",
+          "x-ordinal-index": 6
+        },
+        "hitbox_margin": {
+          "default": 0,
+          "description": "Added tolerance to the view vector raycast for detecting entity collisions.",
+          "type": "number",
+          "x-ordinal-index": 3,
+          "x-underlying-type": "float"
+        },
+        "knockback_conditions": {
+          "$ref": "#/definitions/minecraft:kinetic_weapon kinetic_effect_conditions",
+          "description": "Conditions that need to be satisfied for knockback to be applied. If not specified, knockback is not applied.",
+          "x-ordinal-index": 5
+        },
+        "reach": {
+          "$ref": "#/definitions/FloatRange",
+          "default": {
+            "max": 3,
+            "min": 0
+          },
+          "description": "Defines the range (in blocks) along the user's view vector where entities can be hit. Only targets within this distance are considered. Block collisions between the user and target block damage and its effects.",
+          "x-ordinal-index": 1
+        }
+      },
+      "title": "minecraft:kinetic_weapon",
+      "type": "object",
+      "x-format-version": "1.26.30"
+    },
+    "minecraft:kinetic_weapon kinetic_effect_conditions": {
+      "description": "Conditions that need to be satisfied for a specific effect of a kinetic weapon to be applied.",
+      "properties": {
+        "max_duration": {
+          "default": -1,
+          "description": "Time, in ticks, during which the effect can be applied after \"delay\" elapses. If negative, the effect is applied indefinitely.",
+          "type": "integer",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "int16"
+        },
+        "min_relative_speed": {
+          "default": 0,
+          "description": "Minimum relative speed of the user with respect to the target (projected onto the view vector via a dot product) required for the effect to be applied.",
+          "minimum": 0,
+          "type": "number",
+          "x-ordinal-index": 2,
+          "x-underlying-type": "float"
+        },
+        "min_speed": {
+          "default": 0,
+          "description": "Minimum user's speed (projected onto the view vector via a dot product) required for the effect to be applied.",
+          "minimum": 0,
+          "type": "number",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "float"
+        }
+      },
+      "title": "minecraft:kinetic_weapon kinetic_effect_conditions",
+      "type": "object",
+      "x-format-version": "1.26.30"
+    },
+    "minecraft:liquid_clipped": {
+      "description": "The liquid_clipped component determines whether the item interacts with liquid blocks on use.",
+      "oneOf": [
+        {
+          "type": "boolean",
+          "x-underlying-type": "boolean"
+        },
+        {
+          "properties": {
+            "value": {
+              "default": false,
+              "description": "Deterines whether the item interacts with liquid blocks on use.",
+              "type": "boolean",
+              "x-ordinal-index": 0,
+              "x-underlying-type": "boolean"
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "title": "minecraft:liquid_clipped",
+      "x-format-version": "1.20.50"
+    },
+    "minecraft:max_stack_size": {
+      "description": "The max_stack_size component specifies how many of the item can be stacked together.",
+      "oneOf": [
+        {
+          "maximum": 64,
+          "minimum": 1,
+          "type": "integer",
+          "x-underlying-type": "int16"
+        },
+        {
+          "properties": {
+            "value": {
+              "default": 1,
+              "description": "Specifies how many of the item that can be stacked.",
+              "maximum": 64,
+              "minimum": 1,
+              "type": "integer",
+              "x-ordinal-index": 0,
+              "x-underlying-type": "int16"
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "title": "minecraft:max_stack_size",
+      "x-format-version": "1.20.50"
+    },
+    "minecraft:piercing_weapon": {
+      "description": "Allows an item to deal damage to all entities detected in a straight line along the user's view vector. Items with this component cannot destroy blocks, as the attack action always takes priority, regardless of what the user is looking at.",
+      "properties": {
+        "creative_reach": {
+          "$ref": "#/definitions/FloatRange",
+          "description": "Defines the reach used when the user is in Creative Mode. Defaults to \"reach\" if unspecified.",
+          "x-ordinal-index": 1
+        },
+        "hitbox_margin": {
+          "default": 0,
+          "description": "Added tolerance to the view vector raycast for detecting entity collisions.",
+          "type": "number",
+          "x-ordinal-index": 2,
+          "x-underlying-type": "float"
+        },
+        "reach": {
+          "$ref": "#/definitions/FloatRange",
+          "default": {
+            "max": 3,
+            "min": 0
+          },
+          "description": "Defines the range (in blocks) along the user's view vector where entities can be hit. Only targets within this distance are considered. Block collisions between the user and target block damage and its effects.",
+          "x-ordinal-index": 0
+        }
+      },
+      "title": "minecraft:piercing_weapon",
+      "type": "object",
+      "x-format-version": "1.26.30"
+    },
+    "minecraft:rarity": {
+      "description": "Specifies the base rarity and subsequently color of the item name when the player hovers the cursor over the item.",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "properties": {
+            "value": {
+              "default": "",
+              "description": "Sets the base rarity of the item. The rarity of an item automatically increases when enchanted, either to Rare when the base rarity is Common or Uncommon, or Epic when the base rarity is Rare.",
+              "type": "string",
+              "x-ordinal-index": 0
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "title": "minecraft:rarity",
+      "x-format-version": "1.26.30"
+    },
+    "minecraft:record": {
+      "description": "Record Item Component. Used by record items to play music.",
+      "properties": {
+        "comparator_signal": {
+          "default": 1,
+          "description": "Specifies signal strength for comparator blocks to use, from 1 - 13.",
+          "type": "integer",
+          "x-ordinal-index": 2,
+          "x-underlying-type": "int32"
+        },
+        "duration": {
+          "default": 0,
+          "description": "Specifies duration of sound event in seconds, float value.",
+          "type": "number",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "float"
+        },
+        "sound_event": {
+          "$ref": "#/definitions/LevelSoundEvent",
+          "default": "undefined",
+          "description": "Sound event type: 13, cat, blocks, chirp, far, mall, mellohi, stal, strad, ward, 11, wait, pigstep, otherside, 5, relic.",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "uint32"
+        }
+      },
+      "title": "minecraft:record",
+      "type": "object",
+      "x-format-version": "1.20.50"
+    },
+    "minecraft:repairable": {
+      "description": "The repairable item component specifies which items can be used to repair this item, along with how much durability is gained.",
+      "properties": {
+        "repair_items": {
+          "default": [],
+          "description": "List of repair item entries. Each entry needs to define a list of strings for `items` that can be used for the repair and an optional `repair_amount` for how much durability is gained.",
+          "items": {
+            "$ref": "#/definitions/Repair"
+          },
+          "type": "array",
+          "x-ordinal-index": 0
+        }
+      },
+      "title": "minecraft:repairable",
+      "type": "object",
+      "x-format-version": "1.20.50"
+    },
+    "minecraft:shooter": {
+      "description": "Shooter Item Component.",
+      "properties": {
+        "ammunition": {
+          "default": [],
+          "description": "Ammunition.",
+          "items": {
+            "$ref": "#/definitions/Ammunition"
+          },
+          "type": "array",
+          "x-ordinal-index": 0
+        },
+        "charge_on_draw": {
+          "default": false,
+          "description": "Charge on draw? Default is set to false.",
+          "type": "boolean",
+          "x-ordinal-index": 3,
+          "x-underlying-type": "boolean"
+        },
+        "max_draw_duration": {
+          "default": 0,
+          "description": "Draw Duration. Default is set to 0.",
+          "type": "number",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "float"
+        },
+        "scale_power_by_draw_duration": {
+          "default": false,
+          "description": "Scale power by draw duration? Default is set to false.",
+          "type": "boolean",
+          "x-ordinal-index": 2,
+          "x-underlying-type": "boolean"
+        }
+      },
+      "title": "minecraft:shooter",
+      "type": "object",
+      "x-format-version": "1.20.50"
+    },
+    "minecraft:should_despawn": {
+      "description": "Should_despawn component determines if the item should eventually despawn while floating in the world",
+      "oneOf": [
+        {
+          "type": "boolean",
+          "x-underlying-type": "boolean"
+        },
+        {
+          "properties": {
+            "value": {
+              "default": false,
+              "description": "Determines whether the item should eventually despawn while floating in the world.",
+              "type": "boolean",
+              "x-ordinal-index": 0,
+              "x-underlying-type": "boolean"
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "title": "minecraft:should_despawn",
+      "x-format-version": "1.20.50"
+    },
+    "minecraft:stacked_by_data": {
+      "description": "The stacked_by_data component determines whether the same items with different aux values can stack. Also defines whether the item entities can merge while floating in the world.",
+      "oneOf": [
+        {
+          "type": "boolean",
+          "x-underlying-type": "boolean"
+        },
+        {
+          "properties": {
+            "value": {
+              "default": false,
+              "description": "Determines whether the same item with different aux values can stack. Also defines whether the item entities can merge while floating in the world.",
+              "type": "boolean",
+              "x-ordinal-index": 0,
+              "x-underlying-type": "boolean"
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "title": "minecraft:stacked_by_data",
+      "x-format-version": "1.20.50"
+    },
+    "minecraft:storage_item": {
+      "description": "[EXPERIMENTAL] Storage Items can be used by other components to store other items within this item.",
+      "properties": {
+        "allow_nested_storage_items": {
+          "default": true,
+          "description": "Determines whether another Storage Item is allowed inside of this item. Default is true.",
+          "type": "boolean",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "boolean"
+        },
+        "allowed_items": {
+          "default": [],
+          "description": "List of items that are exclusively allowed in this Storage Item. If empty all items are allowed.",
+          "items": {
+            "$ref": "#/definitions/Item Descriptor"
+          },
+          "type": "array",
+          "x-ordinal-index": 3
+        },
+        "banned_items": {
+          "default": [],
+          "description": "List of items that are not allowed in this Storage Item.",
+          "items": {
+            "$ref": "#/definitions/Item Descriptor"
+          },
+          "type": "array",
+          "x-ordinal-index": 2
+        },
+        "max_slots": {
+          "default": 64,
+          "description": "The maximum allowed weight of the sum of all contained items. Maximum is 64. Default is 64.",
+          "maximum": 64,
+          "type": "integer",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "int32"
+        }
+      },
+      "title": "minecraft:storage_item",
+      "type": "object",
+      "x-format-version": "1.26.30"
+    },
+    "minecraft:storage_weight_limit": {
+      "description": "Specifies the maximum weight limit that a storage item can hold",
+      "properties": {
+        "max_weight_limit": {
+          "default": 64,
+          "description": "The maximum allowed weight of the sum of all contained items. Maximum is 64. Default is 64.",
+          "maximum": 64,
+          "type": "integer",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "int32"
+        }
+      },
+      "title": "minecraft:storage_weight_limit",
+      "type": "object",
+      "x-format-version": "1.26.30"
+    },
+    "minecraft:storage_weight_modifier": {
+      "description": "Specifies the maximum weight limit that a storage item can hold",
+      "properties": {
+        "weight_in_storage_item": {
+          "default": 4,
+          "description": "The weight of this item when inside another Storage Item. Default is 4. 0 means item is not allowed in another Storage Item.",
+          "minimum": 0,
+          "type": "integer",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "int32"
+        }
+      },
+      "title": "minecraft:storage_weight_modifier",
+      "type": "object",
+      "x-format-version": "1.26.30"
+    },
+    "minecraft:swing_duration": {
+      "description": "Duration, in seconds, of the item's swing animation played when mining or attacking. Affects visuals only and does not impact attack frequency or other gameplay mechanics.",
+      "properties": {
+        "value": {
+          "default": 0.30000001192092896,
+          "description": "Duration, in seconds, of the item's swing animation played when mining or attacking. Affects visuals only and does not impact attack frequency or other gameplay mechanics.",
+          "minimum": 0,
+          "type": "number",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "float"
+        }
+      },
+      "title": "minecraft:swing_duration",
+      "type": "object",
+      "x-format-version": "1.26.30"
+    },
+    "minecraft:swing_sounds": {
+      "description": "Overrides the swing sounds emitted by the user. Each field accepts the name of any sound event defined in `sound_definitions.json`, including the built-in vanilla sound events.",
+      "properties": {
+        "attack_critical_hit": {
+          "$ref": "#/definitions/SoundEventName",
+          "description": "Sound played when an attack hits and deals critical damage.",
+          "x-ordinal-index": 2
+        },
+        "attack_hit": {
+          "$ref": "#/definitions/SoundEventName",
+          "description": "Sound played when an attack hits.",
+          "x-ordinal-index": 1
+        },
+        "attack_miss": {
+          "$ref": "#/definitions/SoundEventName",
+          "description": "Sound played when an attack misses or deals no damage due to invulnerability.",
+          "x-ordinal-index": 0
+        }
+      },
+      "title": "minecraft:swing_sounds",
+      "type": "object",
+      "x-format-version": "1.26.50"
+    },
+    "minecraft:tags": {
+      "description": "The tags component specifies which tags an item has on it.",
+      "properties": {
+        "tags": {
+          "default": [],
+          "description": "An array that can contain multiple item tags.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "x-ordinal-index": 0
+        }
+      },
+      "title": "minecraft:tags",
+      "type": "object",
+      "x-format-version": "1.20.50"
+    },
+    "minecraft:throwable": {
+      "description": "Throwable items can be thrown by the player, such as a snowball.",
+      "properties": {
+        "do_swing_animation": {
+          "default": false,
+          "description": "Determines whether the item should use the swing animation when thrown. Default is set to false.",
+          "type": "boolean",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "boolean"
+        },
+        "launch_power_scale": {
+          "default": 1,
+          "description": "The scale at which the power of the throw increases. Default is set to 1.0.",
+          "type": "number",
+          "x-ordinal-index": 3,
+          "x-underlying-type": "float"
+        },
+        "max_draw_duration": {
+          "default": 0,
+          "description": "The maximum duration to draw a throwable item. Default is set to 0.0.",
+          "type": "number",
+          "x-ordinal-index": 2,
+          "x-underlying-type": "float"
+        },
+        "max_launch_power": {
+          "default": 1,
+          "description": "The maximum power to launch the throwable item. Default is set to 1.0.",
+          "type": "number",
+          "x-ordinal-index": 4,
+          "x-underlying-type": "float"
+        },
+        "min_draw_duration": {
+          "default": 0,
+          "description": "The minimum duration to draw a throwable item. Default is set to 0.0.",
+          "type": "number",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "float"
+        },
+        "scale_power_by_draw_duration": {
+          "default": false,
+          "description": "Whether or not the power of the throw increases with duration charged. Default is set to false.",
+          "type": "boolean",
+          "x-ordinal-index": 5,
+          "x-underlying-type": "boolean"
+        }
+      },
+      "title": "minecraft:throwable",
+      "type": "object",
+      "x-format-version": "1.20.50"
+    },
+    "minecraft:use_animation": {
+      "description": "Use_animation specifies which animation is played when the player uses the item.",
+      "oneOf": [
+        {
+          "$ref": "#/definitions/Animation",
+          "x-underlying-type": "uint8"
+        },
+        {
+          "properties": {
+            "value": {
+              "$ref": "#/definitions/Animation",
+              "default": "none",
+              "description": "Specifies which animation to play when the the item is used.",
+              "x-ordinal-index": 0,
+              "x-underlying-type": "uint8"
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "title": "minecraft:use_animation",
+      "x-format-version": "1.20.50"
+    },
+    "minecraft:use_modifiers": {
+      "description": "Modifies use behavior, including how long the item takes to use and the player's movement speed.",
+      "properties": {
+        "emit_vibrations": {
+          "default": true,
+          "description": "Whether vibrations are emitted when the item starts or stops being used.",
+          "type": "boolean",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "boolean"
+        },
+        "movement_modifier": {
+          "description": "Multiplier applied to the player's movement speed while the item is in use.",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number",
+          "x-ordinal-index": 3,
+          "x-underlying-type": "float"
+        },
+        "start_sound": {
+          "$ref": "#/definitions/SoundEventName",
+          "description": "Sound played when the item starts being used. Accepts the name of any sound event defined in `sound_definitions.json`, including the built-in vanilla sound events.",
+          "x-ordinal-index": 2
+        },
+        "start_using": {
+          "$ref": "#/definitions/StartUsing",
+          "default": "if_first",
+          "description": "Controls how using the item triggers start using behavior. \"if_first\" only starts if no other component has started using yet; \"always\" always restarts using. Defaults to \"if_first\".",
+          "x-ordinal-index": 4,
+          "x-underlying-type": "uint8"
+        },
+        "use_duration": {
+          "default": 0,
+          "description": "Time, in seconds, that the item takes to use.",
+          "minimum": 0,
+          "type": "number",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "float"
+        }
+      },
+      "title": "minecraft:use_modifiers",
+      "type": "object",
+      "x-format-version": "1.26.50"
+    },
+    "minecraft:wearable": {
+      "description": "Wearable items can be worn by a player in a specified slot.",
+      "properties": {
+        "hides_player_location": {
+          "default": false,
+          "description": "Determines whether the Player's location is hidden on Locator Maps and the Locator Bar when the wearable item is worn. Default is false.",
+          "type": "boolean",
+          "x-ordinal-index": 2,
+          "x-underlying-type": "boolean"
+        },
+        "protection": {
+          "default": 0,
+          "description": "How much protection the wearable item provides. Default is set to 0.",
+          "minimum": 0,
+          "type": "integer",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "int32"
+        },
+        "slot": {
+          "$ref": "#/definitions/EquipmentSlot",
+          "description": "Specifies where the item can be worn. If any non-hand slot is chosen, the max stack size is set to 1.",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "int32"
+        }
+      },
+      "required": [
+        "slot"
+      ],
+      "title": "minecraft:wearable",
+      "type": "object",
+      "x-format-version": "1.26.30"
+    }
+  },
+  "description": "List of all components used in this item.",
+  "properties": {
+    "minecraft:allow_off_hand": {
+      "$ref": "#/definitions/minecraft:allow_off_hand",
+      "description": "The allow_off_hand component determines whether the item can be placed in the off hand slot of the inventory."
+    },
+    "minecraft:block_placer": {
+      "$ref": "#/definitions/minecraft:block_placer",
+      "description": "Items with the block_placer component will place a block when used. \nThis component can also be used instead of the \"minecraft:icon\" component to render the referenced block as the item icon."
+    },
+    "minecraft:bundle_interaction": {
+      "$ref": "#/definitions/minecraft:bundle_interaction",
+      "description": "[EXPERIMENTAL] Adds bundle-specific interactions and tooltip to the item. Requires a \"minecraft:storage_item\" component."
+    },
+    "minecraft:can_destroy_in_creative": {
+      "$ref": "#/definitions/minecraft:can_destroy_in_creative",
+      "description": "The can_destroy_in_creative component determines if the item can be used by a player to break blocks when in creative mode."
+    },
+    "minecraft:compostable": {
+      "$ref": "#/definitions/minecraft:compostable",
+      "description": "Specifies that an item is compostable and provides the chance of creating a composting layer in the composter"
+    },
+    "minecraft:cooldown": {
+      "$ref": "#/definitions/minecraft:cooldown",
+      "description": "Adds a cooldown to the item so that, after performing an action of the specified \"type\", all items with a \"minecraft:cooldown\" component in the same \"category\" become unable to perform that same type of action for the number of seconds defined in \"duration\"."
+    },
+    "minecraft:damage": {
+      "$ref": "#/definitions/minecraft:damage",
+      "description": "The damage component determines how much extra damage the item does on attack."
+    },
+    "minecraft:damage_absorption": {
+      "$ref": "#/definitions/minecraft:damage_absorption",
+      "description": "It allows an item to absorb damage that would otherwise be dealt to its wearer. For this to happen, the item needs to be equipped in an armor slot. The absorbed damage reduces the item's durability, with any excess damage being ignored. Because of this, the item also needs a `minecraft:durability` component."
+    },
+    "minecraft:digger": {
+      "$ref": "#/definitions/minecraft:digger",
+      "description": "Digger item component specifies how quickly this item can dig specific blocks."
+    },
+    "minecraft:display_name": {
+      "$ref": "#/definitions/minecraft:display_name",
+      "description": "The display_name item component specifies the text shown whenever an item's name is displayed, like in hover text."
+    },
+    "minecraft:durability": {
+      "$ref": "#/definitions/minecraft:durability",
+      "description": "The durability item component specifies how much damage the item takes before breaking, and allows the item to be combined to repair or augment them."
+    },
+    "minecraft:durability_sensor": {
+      "$ref": "#/definitions/minecraft:durability_sensor",
+      "description": "Enables an item to emit effects when it receives damage. Because of this, the item also needs a `minecraft:durability` component."
+    },
+    "minecraft:dyeable": {
+      "$ref": "#/definitions/minecraft:dyeable"
+    },
+    "minecraft:enchantable": {
+      "$ref": "#/definitions/minecraft:enchantable",
+      "description": "The enchantable component specifies what enchantments can be applied to the item. Not all enchantments will have an effect on all item components."
+    },
+    "minecraft:entity_placer": {
+      "$ref": "#/definitions/minecraft:entity_placer",
+      "description": "The entity_placer item component specifies the blocks that the item can be placed on."
+    },
+    "minecraft:fire_resistant": {
+      "$ref": "#/definitions/minecraft:fire_resistant",
+      "description": "Determines whether the item is immune to burning when dropped in fire or lava."
+    },
+    "minecraft:food": {
+      "$ref": "#/definitions/minecraft:food",
+      "description": "When an item has a food component, it becomes edible to the player. Must have the 'minecraft:use_duration' component in order to function properly."
+    },
+    "minecraft:fuel": {
+      "$ref": "#/definitions/minecraft:fuel",
+      "description": "Fuel item component allows this item to be used as fuel in a furnace to 'cook' other items."
+    },
+    "minecraft:glint": {
+      "$ref": "#/definitions/minecraft:glint",
+      "description": "The glint component determines whether the item has the enchanted glint render effect on it."
+    },
+    "minecraft:hand_equipped": {
+      "$ref": "#/definitions/minecraft:hand_equipped",
+      "description": "The hand_equipped component determines if an item is rendered like a tool while it is in a player's hand."
+    },
+    "minecraft:hover_text_color": {
+      "$ref": "#/definitions/minecraft:hover_text_color",
+      "description": "The hover_text_color component specifies the color of the item name when the players hovers the cursor over the item."
+    },
+    "minecraft:icon": {
+      "$ref": "#/definitions/minecraft:icon v1.21.80",
+      "description": "Icon item component determines which icon graphic will be used to represent the item in the UI and elsewhere."
+    },
+    "minecraft:interact_button": {
+      "$ref": "#/definitions/minecraft:interact_button",
+      "description": "This component is a boolean or string that determines if the interact button is shown in touch controls and what text is displayed on the button. When set as true, default \"Use Item\" text will be displayed."
+    },
+    "minecraft:kinetic_weapon": {
+      "$ref": "#/definitions/minecraft:kinetic_weapon",
+      "description": "Allows an item to deal kinetic damage and its effects. This happens every tick while in use, in a straight line along the user's view vector, with damage computed based on both the user's and the target's velocity projected onto the view vector (via a dot product). The more the user and target move toward each other, and the more this movement is aligned with the user's view vector, the higher the damage. After \"damage_multiplier\" and \"damage_modifier\" are applied, the resulting damage is floored to the nearest lower integer."
+    },
+    "minecraft:liquid_clipped": {
+      "$ref": "#/definitions/minecraft:liquid_clipped",
+      "description": "The liquid_clipped component determines whether the item interacts with liquid blocks on use."
+    },
+    "minecraft:max_stack_size": {
+      "$ref": "#/definitions/minecraft:max_stack_size",
+      "description": "The max_stack_size component specifies how many of the item can be stacked together."
+    },
+    "minecraft:piercing_weapon": {
+      "$ref": "#/definitions/minecraft:piercing_weapon",
+      "description": "Allows an item to deal damage to all entities detected in a straight line along the user's view vector. Items with this component cannot destroy blocks, as the attack action always takes priority, regardless of what the user is looking at."
+    },
+    "minecraft:projectile": {
+      "$ref": "#/definitions/item minecraft:projectile",
+      "description": "Projectile items shoot out, like an arrow."
+    },
+    "minecraft:rarity": {
+      "$ref": "#/definitions/minecraft:rarity",
+      "description": "Specifies the base rarity and subsequently color of the item name when the player hovers the cursor over the item."
+    },
+    "minecraft:record": {
+      "$ref": "#/definitions/minecraft:record",
+      "description": "Record Item Component. Used by record items to play music."
+    },
+    "minecraft:repairable": {
+      "$ref": "#/definitions/minecraft:repairable",
+      "description": "The repairable item component specifies which items can be used to repair this item, along with how much durability is gained."
+    },
+    "minecraft:shooter": {
+      "$ref": "#/definitions/minecraft:shooter",
+      "description": "Shooter Item Component."
+    },
+    "minecraft:should_despawn": {
+      "$ref": "#/definitions/minecraft:should_despawn",
+      "description": "Should_despawn component determines if the item should eventually despawn while floating in the world"
+    },
+    "minecraft:stacked_by_data": {
+      "$ref": "#/definitions/minecraft:stacked_by_data",
+      "description": "The stacked_by_data component determines whether the same items with different aux values can stack. Also defines whether the item entities can merge while floating in the world."
+    },
+    "minecraft:storage_item": {
+      "$ref": "#/definitions/minecraft:storage_item",
+      "description": "[EXPERIMENTAL] Storage Items can be used by other components to store other items within this item."
+    },
+    "minecraft:storage_weight_limit": {
+      "$ref": "#/definitions/minecraft:storage_weight_limit",
+      "description": "Specifies the maximum weight limit that a storage item can hold"
+    },
+    "minecraft:storage_weight_modifier": {
+      "$ref": "#/definitions/minecraft:storage_weight_modifier",
+      "description": "Specifies the maximum weight limit that a storage item can hold"
+    },
+    "minecraft:swing_duration": {
+      "$ref": "#/definitions/minecraft:swing_duration",
+      "description": "Duration, in seconds, of the item's swing animation played when mining or attacking. Affects visuals only and does not impact attack frequency or other gameplay mechanics."
+    },
+    "minecraft:swing_sounds": {
+      "$ref": "#/definitions/minecraft:swing_sounds",
+      "description": "Overrides the swing sounds emitted by the user. Each field accepts the name of any sound event defined in `sound_definitions.json`, including the built-in vanilla sound events."
+    },
+    "minecraft:tags": {
+      "$ref": "#/definitions/minecraft:tags",
+      "description": "The tags component specifies which tags an item has on it."
+    },
+    "minecraft:throwable": {
+      "$ref": "#/definitions/minecraft:throwable",
+      "description": "Throwable items can be thrown by the player, such as a snowball."
+    },
+    "minecraft:use_animation": {
+      "$ref": "#/definitions/minecraft:use_animation",
+      "description": "Use_animation specifies which animation is played when the player uses the item."
+    },
+    "minecraft:use_modifiers": {
+      "$ref": "#/definitions/minecraft:use_modifiers",
+      "description": "Modifies use behavior, including how long the item takes to use and the player's movement speed."
+    },
+    "minecraft:wearable": {
+      "$ref": "#/definitions/minecraft:wearable",
+      "description": "Wearable items can be worn by a player in a specified slot."
+    }
+  },
+  "title": "Item Components",
+  "type": "object",
+  "x-format-version": "1.26.70"
+}

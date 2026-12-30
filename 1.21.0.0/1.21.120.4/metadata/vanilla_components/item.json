@@ -1,0 +1,540 @@
+{
+  "minecraft:block": {
+    "example": {
+      "identifier": "minecraft:camera",
+      "value": "minecraft:camera"
+    },
+    "fields": [],
+    "used_by": [
+      "minecraft:camera"
+    ]
+  },
+  "minecraft:bundle_interaction": {
+    "example": {
+      "identifier": "minecraft:black_bundle",
+      "value": {
+        "num_viewable_slots": 12
+      }
+    },
+    "fields": [
+      "num_viewable_slots"
+    ],
+    "used_by": [
+      "minecraft:black_bundle",
+      "minecraft:blue_bundle",
+      "minecraft:brown_bundle",
+      "minecraft:bundle",
+      "minecraft:cyan_bundle",
+      "minecraft:gray_bundle",
+      "minecraft:green_bundle",
+      "minecraft:light_blue_bundle",
+      "minecraft:light_gray_bundle",
+      "minecraft:lime_bundle",
+      "minecraft:magenta_bundle",
+      "minecraft:orange_bundle",
+      "minecraft:pink_bundle",
+      "minecraft:purple_bundle",
+      "minecraft:red_bundle",
+      "minecraft:white_bundle",
+      "minecraft:yellow_bundle"
+    ]
+  },
+  "minecraft:camera": {
+    "example": {
+      "identifier": "minecraft:camera",
+      "value": {
+        "black_bars_duration": 0.2,
+        "black_bars_screen_ratio": 0.08,
+        "picture_duration": 1.0,
+        "shutter_duration": 0.2,
+        "slide_away_duration": 0.2
+      }
+    },
+    "fields": [
+      "black_bars_duration",
+      "black_bars_screen_ratio",
+      "picture_duration",
+      "shutter_duration",
+      "slide_away_duration"
+    ],
+    "used_by": [
+      "minecraft:camera"
+    ]
+  },
+  "minecraft:cooldown": {
+    "example": {
+      "identifier": "minecraft:wind_charge",
+      "value": {
+        "category": "wind_charge",
+        "duration": 0.5
+      }
+    },
+    "fields": [
+      "category",
+      "duration"
+    ],
+    "used_by": [
+      "minecraft:wind_charge"
+    ]
+  },
+  "minecraft:display_name": {
+    "example": {
+      "identifier": "minecraft:ominous_trial_key",
+      "value": {
+        "value": "item.ominous_trial_key.name"
+      }
+    },
+    "fields": [
+      "value"
+    ],
+    "used_by": [
+      "minecraft:apple",
+      "minecraft:breeze_rod",
+      "minecraft:ominous_trial_key",
+      "minecraft:trial_key",
+      "minecraft:wind_charge"
+    ]
+  },
+  "minecraft:foil": {
+    "example": {
+      "identifier": "minecraft:appleEnchanted",
+      "value": true
+    },
+    "fields": [],
+    "used_by": [
+      "minecraft:appleEnchanted",
+      "minecraft:golden_apple"
+    ]
+  },
+  "minecraft:food": {
+    "example": {
+      "identifier": "minecraft:apple",
+      "value": {
+        "nutrition": 4,
+        "saturation_modifier": 0.3
+      }
+    },
+    "fields": [
+      "can_always_eat",
+      "cooldown_time",
+      "cooldown_type",
+      "effects",
+      "is_meat",
+      "nutrition",
+      "on_use_action",
+      "on_use_range",
+      "remove_effects",
+      "saturation_modifier",
+      "using_converts_to"
+    ],
+    "used_by": [
+      "minecraft:apple",
+      "minecraft:appleEnchanted",
+      "minecraft:baked_potato",
+      "minecraft:beef",
+      "minecraft:beetroot",
+      "minecraft:beetroot_soup",
+      "minecraft:bread",
+      "minecraft:carrot",
+      "minecraft:chicken",
+      "minecraft:chorus_fruit",
+      "minecraft:clownfish",
+      "minecraft:cooked_beef",
+      "minecraft:cooked_chicken",
+      "minecraft:cooked_fish",
+      "minecraft:cooked_porkchop",
+      "minecraft:cooked_rabbit",
+      "minecraft:cooked_salmon",
+      "minecraft:cookie",
+      "minecraft:dried_kelp",
+      "minecraft:fish",
+      "minecraft:glow_berries",
+      "minecraft:golden_apple",
+      "minecraft:golden_carrot",
+      "minecraft:honey_bottle",
+      "minecraft:melon",
+      "minecraft:mushroom_stew",
+      "minecraft:muttonCooked",
+      "minecraft:muttonRaw",
+      "minecraft:poisonous_potato",
+      "minecraft:porkchop",
+      "minecraft:potato",
+      "minecraft:pufferfish",
+      "minecraft:pumpkin_pie",
+      "minecraft:rabbit",
+      "minecraft:rabbit_stew",
+      "minecraft:rotten_flesh",
+      "minecraft:salmon",
+      "minecraft:spider_eye",
+      "minecraft:suspicious_stew",
+      "minecraft:sweet_berries"
+    ]
+  },
+  "minecraft:hand_equipped": {
+    "example": {
+      "identifier": "minecraft:breeze_rod",
+      "value": true
+    },
+    "fields": [],
+    "used_by": [
+      "minecraft:appleEnchanted",
+      "minecraft:breeze_rod"
+    ]
+  },
+  "minecraft:icon": {
+    "example": {
+      "identifier": "minecraft:light_blue_bundle",
+      "value": {
+        "textures": {
+          "bundle_open_back": "bundle_light_blue_open_back",
+          "bundle_open_front": "bundle_light_blue_open_front",
+          "default": "bundle_light_blue"
+        }
+      }
+    },
+    "fields": [
+      "texture",
+      "textures"
+    ],
+    "used_by": [
+      "minecraft:apple",
+      "minecraft:black_bundle",
+      "minecraft:blue_bundle",
+      "minecraft:breeze_rod",
+      "minecraft:brown_bundle",
+      "minecraft:bundle",
+      "minecraft:cyan_bundle",
+      "minecraft:gray_bundle",
+      "minecraft:green_bundle",
+      "minecraft:light_blue_bundle",
+      "minecraft:light_gray_bundle",
+      "minecraft:lime_bundle",
+      "minecraft:magenta_bundle",
+      "minecraft:ominous_trial_key",
+      "minecraft:orange_bundle",
+      "minecraft:pink_bundle",
+      "minecraft:purple_bundle",
+      "minecraft:red_bundle",
+      "minecraft:trial_key",
+      "minecraft:white_bundle",
+      "minecraft:wind_charge",
+      "minecraft:yellow_bundle"
+    ]
+  },
+  "minecraft:max_damage": {
+    "example": {
+      "identifier": "minecraft:clownfish",
+      "value": 0
+    },
+    "fields": [],
+    "used_by": [
+      "minecraft:clownfish",
+      "minecraft:cooked_fish",
+      "minecraft:cooked_salmon",
+      "minecraft:fish",
+      "minecraft:pufferfish",
+      "minecraft:salmon"
+    ]
+  },
+  "minecraft:max_stack_size": {
+    "example": {
+      "identifier": "minecraft:black_bundle",
+      "value": 1
+    },
+    "fields": [],
+    "used_by": [
+      "minecraft:beetroot_soup",
+      "minecraft:black_bundle",
+      "minecraft:blue_bundle",
+      "minecraft:brown_bundle",
+      "minecraft:bundle",
+      "minecraft:cyan_bundle",
+      "minecraft:gray_bundle",
+      "minecraft:green_bundle",
+      "minecraft:honey_bottle",
+      "minecraft:light_blue_bundle",
+      "minecraft:light_gray_bundle",
+      "minecraft:lime_bundle",
+      "minecraft:magenta_bundle",
+      "minecraft:mushroom_stew",
+      "minecraft:orange_bundle",
+      "minecraft:pink_bundle",
+      "minecraft:purple_bundle",
+      "minecraft:rabbit_stew",
+      "minecraft:red_bundle",
+      "minecraft:suspicious_stew",
+      "minecraft:white_bundle",
+      "minecraft:yellow_bundle"
+    ]
+  },
+  "minecraft:projectile": {
+    "example": {
+      "identifier": "minecraft:wind_charge",
+      "value": {
+        "projectile_entity": "wind_charge_projectile"
+      }
+    },
+    "fields": [
+      "projectile_entity"
+    ],
+    "used_by": [
+      "minecraft:wind_charge"
+    ]
+  },
+  "minecraft:seed": {
+    "example": {
+      "identifier": "minecraft:glow_berries",
+      "value": {
+        "crop_result": "cave_vines",
+        "plant_at": [
+          "cave_vines",
+          "cave_vines_head_with_berries"
+        ],
+        "plant_at_any_solid_surface": true,
+        "plant_at_face": "DOWN"
+      }
+    },
+    "fields": [
+      "crop_result",
+      "plant_at",
+      "plant_at_any_solid_surface",
+      "plant_at_face"
+    ],
+    "used_by": [
+      "minecraft:beetroot_seeds",
+      "minecraft:carrot",
+      "minecraft:glow_berries",
+      "minecraft:melon_seeds",
+      "minecraft:nether_wart",
+      "minecraft:pitcher_pod",
+      "minecraft:potato",
+      "minecraft:pumpkin_seeds",
+      "minecraft:sweet_berries",
+      "minecraft:torchflower_seeds",
+      "minecraft:wheat_seeds"
+    ]
+  },
+  "minecraft:stacked_by_data": {
+    "example": {
+      "identifier": "minecraft:appleEnchanted",
+      "value": true
+    },
+    "fields": [],
+    "used_by": [
+      "minecraft:appleEnchanted",
+      "minecraft:clownfish",
+      "minecraft:cooked_fish",
+      "minecraft:cooked_salmon",
+      "minecraft:fish",
+      "minecraft:golden_apple",
+      "minecraft:pufferfish",
+      "minecraft:salmon"
+    ]
+  },
+  "minecraft:storage_item": {
+    "example": {
+      "identifier": "minecraft:black_bundle",
+      "value": {
+        "allow_nested_storage_items": true,
+        "banned_items": [
+          "minecraft:shulker_box",
+          "minecraft:undyed_shulker_box"
+        ],
+        "max_slots": 64
+      }
+    },
+    "fields": [
+      "allow_nested_storage_items",
+      "banned_items",
+      "max_slots"
+    ],
+    "used_by": [
+      "minecraft:black_bundle",
+      "minecraft:blue_bundle",
+      "minecraft:brown_bundle",
+      "minecraft:bundle",
+      "minecraft:cyan_bundle",
+      "minecraft:gray_bundle",
+      "minecraft:green_bundle",
+      "minecraft:light_blue_bundle",
+      "minecraft:light_gray_bundle",
+      "minecraft:lime_bundle",
+      "minecraft:magenta_bundle",
+      "minecraft:orange_bundle",
+      "minecraft:pink_bundle",
+      "minecraft:purple_bundle",
+      "minecraft:red_bundle",
+      "minecraft:white_bundle",
+      "minecraft:yellow_bundle"
+    ]
+  },
+  "minecraft:storage_weight_limit": {
+    "example": {
+      "identifier": "minecraft:black_bundle",
+      "value": {
+        "max_weight_limit": 64
+      }
+    },
+    "fields": [
+      "max_weight_limit"
+    ],
+    "used_by": [
+      "minecraft:black_bundle",
+      "minecraft:blue_bundle",
+      "minecraft:brown_bundle",
+      "minecraft:bundle",
+      "minecraft:cyan_bundle",
+      "minecraft:gray_bundle",
+      "minecraft:green_bundle",
+      "minecraft:light_blue_bundle",
+      "minecraft:light_gray_bundle",
+      "minecraft:lime_bundle",
+      "minecraft:magenta_bundle",
+      "minecraft:orange_bundle",
+      "minecraft:pink_bundle",
+      "minecraft:purple_bundle",
+      "minecraft:red_bundle",
+      "minecraft:white_bundle",
+      "minecraft:yellow_bundle"
+    ]
+  },
+  "minecraft:storage_weight_modifier": {
+    "example": {
+      "identifier": "minecraft:black_bundle",
+      "value": {
+        "weight_in_storage_item": 4
+      }
+    },
+    "fields": [
+      "weight_in_storage_item"
+    ],
+    "used_by": [
+      "minecraft:black_bundle",
+      "minecraft:blue_bundle",
+      "minecraft:brown_bundle",
+      "minecraft:bundle",
+      "minecraft:cyan_bundle",
+      "minecraft:gray_bundle",
+      "minecraft:green_bundle",
+      "minecraft:light_blue_bundle",
+      "minecraft:light_gray_bundle",
+      "minecraft:lime_bundle",
+      "minecraft:magenta_bundle",
+      "minecraft:orange_bundle",
+      "minecraft:pink_bundle",
+      "minecraft:purple_bundle",
+      "minecraft:red_bundle",
+      "minecraft:white_bundle",
+      "minecraft:yellow_bundle"
+    ]
+  },
+  "minecraft:tags": {
+    "example": {
+      "identifier": "minecraft:apple",
+      "value": {
+        "tags": [
+          "minecraft:is_food"
+        ]
+      }
+    },
+    "fields": [
+      "tags"
+    ],
+    "used_by": [
+      "minecraft:apple"
+    ]
+  },
+  "minecraft:throwable": {
+    "example": {
+      "identifier": "minecraft:wind_charge",
+      "value": {
+        "do_swing_animation": true,
+        "launch_power_scale": 1.5,
+        "max_launch_power": 1.5
+      }
+    },
+    "fields": [
+      "do_swing_animation",
+      "launch_power_scale",
+      "max_launch_power"
+    ],
+    "used_by": [
+      "minecraft:wind_charge"
+    ]
+  },
+  "minecraft:use_animation": {
+    "example": {
+      "identifier": "minecraft:apple",
+      "value": "eat"
+    },
+    "fields": [],
+    "used_by": [
+      "minecraft:apple"
+    ]
+  },
+  "minecraft:use_duration": {
+    "example": {
+      "identifier": "minecraft:glow_berries",
+      "value": 32
+    },
+    "fields": [],
+    "used_by": [
+      "minecraft:appleEnchanted",
+      "minecraft:baked_potato",
+      "minecraft:beef",
+      "minecraft:beetroot",
+      "minecraft:beetroot_soup",
+      "minecraft:bread",
+      "minecraft:camera",
+      "minecraft:carrot",
+      "minecraft:chicken",
+      "minecraft:chorus_fruit",
+      "minecraft:clownfish",
+      "minecraft:cooked_beef",
+      "minecraft:cooked_chicken",
+      "minecraft:cooked_fish",
+      "minecraft:cooked_porkchop",
+      "minecraft:cooked_rabbit",
+      "minecraft:cooked_salmon",
+      "minecraft:cookie",
+      "minecraft:dried_kelp",
+      "minecraft:fish",
+      "minecraft:glow_berries",
+      "minecraft:golden_apple",
+      "minecraft:golden_carrot",
+      "minecraft:honey_bottle",
+      "minecraft:melon",
+      "minecraft:mushroom_stew",
+      "minecraft:muttonCooked",
+      "minecraft:muttonRaw",
+      "minecraft:poisonous_potato",
+      "minecraft:porkchop",
+      "minecraft:potato",
+      "minecraft:pufferfish",
+      "minecraft:pumpkin_pie",
+      "minecraft:rabbit",
+      "minecraft:rabbit_stew",
+      "minecraft:rotten_flesh",
+      "minecraft:salmon",
+      "minecraft:spider_eye",
+      "minecraft:suspicious_stew",
+      "minecraft:sweet_berries"
+    ]
+  },
+  "minecraft:use_modifiers": {
+    "example": {
+      "identifier": "minecraft:apple",
+      "value": {
+        "movement_modifier": 0.35,
+        "use_duration": 1.6
+      }
+    },
+    "fields": [
+      "movement_modifier",
+      "use_duration"
+    ],
+    "used_by": [
+      "minecraft:apple"
+    ]
+  }
+}
