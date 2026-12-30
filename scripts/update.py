@@ -103,7 +103,7 @@ def main() -> None:
     if latest_version > current_version:
       print(f'New {tag.name} version found: {latest_version}')
       # copy the checked out documentation
-      get_docs_update(latest_version, Constants.SOURCES[tag.value] / 'documentation')
+      get_docs_update(latest_version, Constants.SOURCES[tag.value])
 
       # add previous and new version to copy
       version_updates.append((current_version, latest_version))

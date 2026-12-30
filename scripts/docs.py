@@ -3,10 +3,21 @@ from pathlib import Path
 
 import constants as Constants
 from util import MinecraftVersion
+from components import save_components, warn
 
 def get_docs_update(version: MinecraftVersion, source_path: Path) -> None:
   documentation_path = Constants.TMP_PATH / version.as_path()
-  shutil.copytree(source_path, documentation_path, dirs_exist_ok=True)
+  shutil.copytree(source_path / 'documentation', documentation_path, dirs_exist_ok=True)
+
+  metadata_path = source_path / 'metadata'
+  if metadata_path.exists():
+    shutil.copytree(metadata_path, documentation_path / 'metadata', ignore=shutil.ignore_patterns('json_schemas'))
+    if not (metadata_path / 'doc_modules').exists():
+      warn(f'No doc_modules found for {version}')
+    save_components(source_path, documentation_path / 'metadata', version)
+  else:
+    warn(f'No metadata found for {version}')
+
   print(f'Copied {version}')
 
   doc_version = prepare_documentation(documentation_path)
