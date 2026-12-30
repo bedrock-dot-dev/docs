@@ -1,0 +1,2096 @@
+{
+  "definitions": {
+    "Block Breathability Component": {
+      "title": "Block Breathability Component",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Block Descriptor": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/BlockDescriptorProxy",
+          "x-runtime-constraint-description": "Check that a valid block name or expression is provided, and in the latter case verify that there are no block states as well"
+        },
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "$ref": "#/definitions/BlockDescriptorProxy",
+          "x-runtime-constraint-description": "Check that a valid block name or expression is provided, and in the latter case verify that there are no block states as well"
+        }
+      ],
+      "title": "Block Descriptor",
+      "x-format-version": "1.20.50"
+    },
+    "Block Render Layer": {
+      "enum": [
+        "double_sided",
+        "blend",
+        "blend_to_opaque",
+        "opaque",
+        "alpha_test_to_opaque",
+        "alpha_test",
+        "alpha_test_single_sided",
+        "alpha_test_single_sided_to_opaque"
+      ],
+      "title": "Block Render Layer",
+      "type": "string",
+      "x-enum-binary-value": [
+        0,
+        3,
+        4,
+        5,
+        7,
+        8,
+        11,
+        12
+      ],
+      "x-format-version": "1.26.20",
+      "x-underlying-type": "uint8"
+    },
+    "Block Unit Cube Component": {
+      "title": "Block Unit Cube Component",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "BlockDescriptorProxy": {
+      "properties": {
+        "name": {
+          "default": "",
+          "type": "string",
+          "x-ordinal-index": 0
+        },
+        "states": {
+          "additionalProperties": {
+            "$ref": "#/definitions/compound_proxy"
+          },
+          "default": {},
+          "type": "object",
+          "x-ordinal-index": 2
+        },
+        "tags": {
+          "default": "",
+          "type": "string",
+          "x-ordinal-index": 1
+        }
+      },
+      "title": "BlockDescriptorProxy",
+      "type": "object",
+      "x-format-version": "1.20.50"
+    },
+    "BlockTexture Reference": {
+      "title": "BlockTexture Reference",
+      "type": "string",
+      "x-format-version": "legacy"
+    },
+    "Blocked Directions": {
+      "items": {
+        "$ref": "#/definitions/Facing",
+        "x-underlying-type": "int16"
+      },
+      "title": "Blocked Directions",
+      "type": "array",
+      "x-format-version": "1.26.20"
+    },
+    "Bounding Box Data": {
+      "description": "Information for the collision box.",
+      "properties": {
+        "max": {
+          "$ref": "#/definitions/vec3",
+          "default": [
+            16,
+            16,
+            16
+          ],
+          "description": "Maximum position of the bounds of the collision box. [16, 16, 16] is the top-right of the cube.",
+          "x-ordinal-index": 1,
+          "x-runtime-constraint-description": "There are different constraints for different indexes, please refer to member help for more details"
+        },
+        "min": {
+          "$ref": "#/definitions/vec3",
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "description": "Minimal position of the bounds of the collision box. [0, 0, 0] is the bottom-left of the cube.",
+          "x-ordinal-index": 0,
+          "x-runtime-constraint-description": "There are different constraints for different indexes, please refer to member help for more details"
+        }
+      },
+      "title": "Bounding Box Data",
+      "type": "object",
+      "x-format-version": "1.26.70"
+    },
+    "Bounding Box Data 2": {
+      "description": "Information for the collision box.",
+      "properties": {
+        "origin": {
+          "$ref": "#/definitions/vec3",
+          "default": [
+            -8,
+            0,
+            -8
+          ],
+          "description": "Minimal position of the bounds of the collision box.",
+          "x-ordinal-index": 0,
+          "x-runtime-constraint-description": "There are different constraints for different indexes, please refer to member help for more details"
+        },
+        "size": {
+          "$ref": "#/definitions/vec3",
+          "default": [
+            16,
+            16,
+            16
+          ],
+          "description": "Size of each side of the collision box.",
+          "x-ordinal-index": 1,
+          "x-runtime-constraint-description": "There are different constraints for different indexes, please refer to member help for more details"
+        }
+      },
+      "title": "Bounding Box Data",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Chest Obstruction rule": {
+      "enum": [
+        "always",
+        "never",
+        "shape"
+      ],
+      "title": "Chest Obstruction rule",
+      "type": "string",
+      "x-enum-binary-value": [
+        0,
+        1,
+        2
+      ],
+      "x-format-version": "1.26.20",
+      "x-underlying-type": "uint8"
+    },
+    "Collision Box": {
+      "description": "Defines the area of the block that collides with entities. If set to true, default values are used. If set to false, the block's collision with entities is disabled. If this component is omitted, default values are used.",
+      "oneOf": [
+        {
+          "type": "boolean",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "boolean"
+        },
+        {
+          "items": {
+            "$ref": "#/definitions/Bounding Box Data",
+            "description": "Information for the collision box.",
+            "minProperties": 1
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array",
+          "x-ordinal-index": 1,
+          "x-runtime-constraint-description": "The area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)"
+        }
+      ],
+      "title": "Collision Box",
+      "x-format-version": "1.26.70"
+    },
+    "Color255RGB": {
+      "$metaProperties": {
+        "CEREAL_EDITOR_SCHEMA_TAG": "type:color"
+      },
+      "oneOf": [
+        {
+          "pattern": "^#[a-fA-F0-9]{6}$",
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "integer",
+            "x-underlying-type": "int32"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      ],
+      "title": "Color255RGB",
+      "x-format-version": "legacy"
+    },
+    "Connection Rule": {
+      "description": "Defines whether other blocks such as fences, walls, bars, and glass panes are allowed to connect to this block.",
+      "properties": {
+        "accepts_connections_from": {
+          "$ref": "#/definitions/Connection Type",
+          "default": "all",
+          "description": "The type of block allowed to connect to this block. Note that the \"only_fences\" option allows connections from all Vanilla fences excluding NetherBrick.",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "uint8"
+        },
+        "enabled_directions": {
+          "default": [
+            "south",
+            "north",
+            "east",
+            "west"
+          ],
+          "description": "The cardinal directions that connection is enabled for. Note that if \"none\" is specified for \"accepts_connections_from\", this field will not be used.",
+          "items": {
+            "$ref": "#/definitions/Direction",
+            "x-underlying-type": "uint8"
+          },
+          "type": "array",
+          "x-ordinal-index": 1,
+          "x-unique-values": true
+        }
+      },
+      "title": "Connection Rule",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Connection Type": {
+      "enum": [
+        "none",
+        "only_fences",
+        "all"
+      ],
+      "title": "Connection Type",
+      "type": "string",
+      "x-enum-binary-value": [
+        0,
+        1,
+        2
+      ],
+      "x-format-version": "1.26.20",
+      "x-underlying-type": "uint8"
+    },
+    "Crafting Table": {
+      "description": "Makes your block into a custom crafting table which enables the crafting table UI and the ability to craft recipes.",
+      "properties": {
+        "crafting_tags": {
+          "description": "Defines the tags recipes should define to be crafted on this table. Limited to 64 tags. Each tag is limited to 64 characters.",
+          "items": {
+            "maxLength": 64,
+            "type": "string"
+          },
+          "maxItems": 64,
+          "type": "array",
+          "x-ordinal-index": 0
+        },
+        "table_name": {
+          "default": "",
+          "description": "Specifies the language file key that maps to what text will be displayed in the UI of this table. If the string given can not be resolved as a loc string, the raw string given will be displayed. If this field is omitted, the name displayed will default to the name specified in the \"display_name\" component. If this block has no \"display_name\" component, the name displayed will default to the name of the block.",
+          "maxLength": 256,
+          "type": "string",
+          "x-ordinal-index": 1
+        }
+      },
+      "required": [
+        "crafting_tags"
+      ],
+      "title": "Crafting Table",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Destructible By Explosion": {
+      "description": "Describes the destructible by explosion properties for this block. If set to true, the block will have the default explosion resistance. If set to false, this block is indestructible by explosion. If the component is omitted, the block will have the default explosion resistance.",
+      "oneOf": [
+        {
+          "type": "boolean",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "boolean"
+        },
+        {
+          "$ref": "#/definitions/Detailed Resistance"
+        }
+      ],
+      "title": "Destructible By Explosion",
+      "x-format-version": "1.26.20"
+    },
+    "Destructible By Mining": {
+      "description": "Describes the destructible by mining properties for this block. If set to true, the block will take the default number of seconds to destroy. If set to false, this block is indestructible by mining. If the component is omitted, the block will take the default number of seconds to mine.",
+      "oneOf": [
+        {
+          "type": "boolean",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "boolean"
+        },
+        {
+          "$ref": "#/definitions/Detailed Mining Speed"
+        }
+      ],
+      "title": "Destructible By Mining",
+      "x-format-version": "1.26.70"
+    },
+    "Destruction Particles": {
+      "description": "Sets the particles that will be used when block is destroyed. This component can be omitted.",
+      "properties": {
+        "particle_count": {
+          "default": 100,
+          "description": "Sets number of particles to spawn on block destruction.",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer",
+          "x-ordinal-index": 2,
+          "x-underlying-type": "uint8"
+        },
+        "texture": {
+          "default": "",
+          "description": "The texture name used for the particle.",
+          "type": "string",
+          "x-ordinal-index": 0
+        },
+        "tint_method": {
+          "$ref": "#/definitions/Tint Method",
+          "default": "none",
+          "description": "Sets the tint method of the particle. Tint method logic varies, but often refers to the \"rain\" and \"temperature\" of the biome the block is placed in to compute the tint. Supported tint methods are \"none\", \"default_foliage\", \"birch_foliage\", \"evergreen_foliage\", \"dry_foliage\", \"grass\" and \"water\"",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "uint8"
+        }
+      },
+      "title": "Destruction Particles",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Detailed Flammable": {
+      "description": "Describes the flammable properties for this block. If this component is omitted, the block will not be able to catch on fire naturally from neighbors, but it can still be directly ignited.",
+      "properties": {
+        "catch_chance_modifier": {
+          "default": 5,
+          "description": "A modifier affecting the chance that this block will catch flame when next to a fire. Values are greater than or equal to 0, with a higher number meaning more likely to catch on fire. For a catch_chance_modifier greater than 0, the fire will continue to burn until the block is destroyed (or it will burn forever if the destroy_chance_modifier is 0). If the catch_chance_modifier is 0, and the block is directly ignited, the fire will eventually burn out without destroying the block (or it will have a chance to be destroyed if destroy_chance_modifier is greater than 0). The default value of 5 is the same as that of Planks.",
+          "minimum": 0,
+          "type": "integer",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "uint16"
+        },
+        "destroy_chance_modifier": {
+          "default": 20,
+          "description": "A modifier affecting the chance that this block will be destroyed by flames when on fire. Values are greater than or equal to 0, with a higher number meaning more likely to be destroyed by fire. For a destroy_chance_modifier of 0, the block will never be destroyed by fire, and the fire will burn forever if the catch_chance_modifier is greater than 0. The default value of 20 is the same as that of Planks.",
+          "minimum": 0,
+          "type": "integer",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "uint16"
+        },
+        "lava_flammable": {
+          "$ref": "#/definitions/Lava Flammable",
+          "default": "never",
+          "description": "Determines lava fire consideration. \"always\" includes this block when lava attempts to spread fire\"\n\t\t\t\t\t\" (triggered by adjacent block changes), but normal fire-placement rules still apply. \"never\" excludes\"\n\t\t\t\t\t\" this block from that check.",
+          "x-ordinal-index": 2,
+          "x-underlying-type": "boolean"
+        }
+      },
+      "title": "Detailed Flammable",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Detailed Geometry": {
+      "properties": {
+        "bone_visibility": {
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "$ref": "#/definitions/Molang expression"
+              },
+              {
+                "type": "boolean",
+                "x-ordinal-index": 1,
+                "x-underlying-type": "boolean"
+              }
+            ],
+            "x-control-value-type": "uint32"
+          },
+          "default": {},
+          "description": "A JSON object that contains a list of key/value pairs that map from bone name in the specified geometry file (key) to a Molang expression that tells whether the bone should be visible or not (value). The expression is limited to using the \"query.block_state()\" query. When using \"bone_visibility\" in geometry components in the \"permutations\" section, you must also have a default version of the geometry component with \"bone_visibility\" in the \"components\" section.",
+          "maxProperties": 64,
+          "type": "object",
+          "x-ordinal-index": 4
+        },
+        "culling": {
+          "default": "",
+          "description": "Which block_culling .json file to use when rendering this block.",
+          "maxLength": 256,
+          "type": "string",
+          "x-ordinal-index": 1
+        },
+        "culling_layer": {
+          "description": "A string that allows culling rule to group multiple blocks together when comparing them. When using the minecraft namespace, the only allowed culling layer identifiers are : \"minecraft:culling_layer.undefined\" or \"minecraft:culling_layer.leaves\". When using no namespaces or a custom one, the names must start and end with an alpha-numeric character.",
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^(?:minecraft:culling_layer.undefined|minecraft:culling_layer.leaves|(?!minecraft:)[a-z0-9].*[a-z0-9])$",
+          "type": "string",
+          "x-ordinal-index": 3,
+          "x-regex-flags": "ECMAScript,icase"
+        },
+        "culling_shape": {
+          "default": "",
+          "description": "Currently only available with the VoxelShape experiment on. The voxel shape used for culling adjacent block faces. Voxel shapes work together with culling rules and will not function if there is no culling rule defined for the block. Only adjacent blocks with voxel shapes will occlude using this shape. Blocks using \\\"minecraft:geometry.full_block\\\" always use the unit cube shape and will ignore custom shapes if specified. When using the minecraft namespace, the only currently available culling shape identifiers are : \\\"minecraft:empty\\\" or \\\"minecraft:unit_cube\\\". When using no namespaces or a custom one, the names must start and end with an alpha-numeric character.",
+          "maxLength": 256,
+          "pattern": "^(?:minecraft:empty|minecraft:unit_cube|(?!minecraft:)[a-z0-9].*[a-z0-9])$",
+          "type": "string",
+          "x-ordinal-index": 2,
+          "x-regex-flags": "ECMAScript,icase"
+        },
+        "identifier": {
+          "description": "The description identifier of the geometry to use to render this block. This identifier must either match an existing geometry identifier in any of the loaded resource packs or be one of the currently supported Vanilla identifiers: \"minecraft:geometry.full_block\" or \"minecraft:geometry.cross\".",
+          "maxLength": 256,
+          "type": "string",
+          "x-ordinal-index": 0
+        },
+        "n_way_visual_rotation": {
+          "$ref": "#/definitions/NWayVisualRotation",
+          "description": "Optional object that maps x/y/z axes to block state names that drive visual-only geometry rotation.",
+          "x-ordinal-index": 6
+        },
+        "uv_lock": {
+          "default": false,
+          "description": "A field that is either a Boolean or an array of strings, max size 64 strings. This field locks UV orientation for all/some bones in the geometry, regardless of how the block is rotated using \"minecraft:transformation\" component. For performance reasons it's recommended to use the Boolean.",
+          "oneOf": [
+            {
+              "type": "boolean",
+              "x-ordinal-index": 0,
+              "x-underlying-type": "boolean"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 64,
+              "type": "array",
+              "x-ordinal-index": 1
+            }
+          ],
+          "x-control-value-type": "uint32",
+          "x-ordinal-index": 5
+        }
+      },
+      "required": [
+        "identifier"
+      ],
+      "title": "Detailed Geometry",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Detailed Map Color": {
+      "description": "Sets the color and optional tint of the block.",
+      "properties": {
+        "color": {
+          "$ref": "#/definitions/Color255RGB",
+          "description": "Sets the color of the block when rendered to a map.",
+          "x-ordinal-index": 0
+        },
+        "tint_method": {
+          "$ref": "#/definitions/Tint Method",
+          "default": "none",
+          "description": "Sets the tint method of the block when rendered to a map. Tint method logic varies, but often refers to the \"rain\" and \"temperature\" of the biome the block is placed in to compute the tint. Supported tint methods are \"none\", \"default_foliage\", \"birch_foliage\", \"evergreen_foliage\", \"dry_foliage\", \"grass\" and \"water\"",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "uint8"
+        }
+      },
+      "required": [
+        "color"
+      ],
+      "title": "Detailed Map Color",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Detailed Mining Speed": {
+      "properties": {
+        "base_time_to_destroy": {
+          "description": "Sets the number of server simulation ticks it takes to mine the block with base equipment. Greater numbers result in greater mining times. A negative number means the block can't be mined.",
+          "minimum": 0,
+          "type": "number",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "float"
+        },
+        "item_specific_speeds": {
+          "default": [],
+          "description": "Optional array with item specific mining speeds.",
+          "items": {
+            "$ref": "#/definitions/Item Specific Speed"
+          },
+          "type": "array",
+          "x-ordinal-index": 1
+        }
+      },
+      "required": [
+        "base_time_to_destroy"
+      ],
+      "title": "Detailed Mining Speed",
+      "type": "object",
+      "x-format-version": "1.26.70"
+    },
+    "Detailed Resistance": {
+      "properties": {
+        "explosion_resistance": {
+          "description": "Sets the explosion resistance for the block. Greater values result in greater resistance to explosions. The scale will be different for different explosion power levels. A negative value or 0 means it will easily explode; larger numbers increase level of resistance.",
+          "minimum": 0,
+          "type": "number",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "float"
+        }
+      },
+      "required": [
+        "explosion_resistance"
+      ],
+      "title": "Detailed Resistance",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Detection Rule": {
+      "properties": {
+        "can_contain_liquid": {
+          "default": false,
+          "description": "Whether this block can contain the liquid. For example, if the liquid type is `water`, this means the block can be waterlogged.",
+          "type": "boolean",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "boolean"
+        },
+        "liquid_type": {
+          "$ref": "#/definitions/Liquid Type",
+          "default": "water",
+          "description": "The type of liquid this detection rule is for. Currently, `water` is the only supported liquid type. If this field is omitted, `water` will be the liquid type by default.",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "uint8"
+        },
+        "on_liquid_touches": {
+          "$ref": "#/definitions/Liquid Reaction",
+          "default": "blocking",
+          "description": "How the block reacts to flowing water. Must be one of the following options:\n\"blocking\" - The default value for this field. The block stops the liquid from flowing.\n\"broken\" - The block is destroyed completely.\n\"popped\" - The block is destroyed and its item is spawned.\n\"no_reaction\" - The block is unaffected; visually, the liquid will flow through the block.",
+          "x-ordinal-index": 2,
+          "x-underlying-type": "uint8"
+        },
+        "stops_liquid_flowing_from_direction": {
+          "$ref": "#/definitions/Blocked Directions",
+          "default": [],
+          "description": "When a block contains a liquid, controls the directions in which the liquid can't flow out from the block. Also controls the directions in which a block can stop liquid flowing into it if `no_reaction` is set for the `on_liquid_touches` field. Can be a list of the following directions: \"up\", \"down\", \"north\", \"south\", \"east\", \"west\". The default is an empty list; this means that liquid can flow out of all directions by default.",
+          "x-ordinal-index": 3
+        },
+        "use_liquid_clipping": {
+          "default": false,
+          "description": "Whether this block uses the encompassing collider to visually clip the liquid. The encompassing collider is the smallest single AABB that contains all of the block's colliders.\nA liquid's base visual shape is ALWAYS a quad, they do not have more subdivisions.\nWhen use_liquid_clipping is TRUE, the game will attempt to reduce the visible volume of water if the collision shape allows it. Eg. a wall will turn the water base shape into a rectangle on the side of the incoming water.\nWhen use_liquid_clipping is FALSE, the game will preserve the water base shape as a full square, no matter what the collision shape of the block they share space with is.",
+          "type": "boolean",
+          "x-ordinal-index": 4,
+          "x-underlying-type": "boolean"
+        }
+      },
+      "title": "Detection Rule",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Direction": {
+      "enum": [
+        "south",
+        "west",
+        "north",
+        "east"
+      ],
+      "title": "Direction",
+      "type": "string",
+      "x-enum-binary-value": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "x-format-version": "1.26.20",
+      "x-underlying-type": "uint8"
+    },
+    "Display Name": {
+      "description": "Specifies the language file key that maps to what text will be displayed when you hover over the block in your inventory and hotbar. If the string given can not be resolved as a loc string, the raw string given will be displayed. If this component is omitted, the name of the block will be used as the display name.",
+      "maxLength": 256,
+      "title": "Display Name",
+      "type": "string",
+      "x-format-version": "1.26.20"
+    },
+    "Embedded Visual": {
+      "description": "This defines how a block embedded into an other block renders. Eg. a block in a flowerpot.",
+      "properties": {
+        "geometry": {
+          "$ref": "#/definitions/Geometry",
+          "description": "The \"minecraft:geometry\" component of the embedded block.",
+          "x-ordinal-index": 0
+        },
+        "material_instances": {
+          "$ref": "#/definitions/Material Instances Component",
+          "description": "The \"minecraft:material_instances\" component of the embedded block.",
+          "x-ordinal-index": 1
+        }
+      },
+      "required": [
+        "geometry",
+        "material_instances"
+      ],
+      "title": "Embedded Visual",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Enchantment Power Transmitter": {
+      "description": "Describes the enchantment power transmission properties of this block. If set to true and this block is placed in the 1 block gap between an enchantment table and a bookshelf, the enchantment table will remain powered by the bookshelf.",
+      "title": "Enchantment Power Transmitter",
+      "type": "boolean",
+      "x-format-version": "1.26.60"
+    },
+    "Entity Fall On": {
+      "description": "Configures the behavior of an entity falling on this block. The minimum distance in blocks that an actor needs to fall before events are triggered.",
+      "properties": {
+        "min_fall_distance": {
+          "default": 0,
+          "description": "The minimum distance in blocks that an actor needs to fall before events are triggered.",
+          "type": "number",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "float"
+        }
+      },
+      "title": "Entity Fall On",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Facing": {
+      "enum": [
+        "down",
+        "up",
+        "north",
+        "south",
+        "west",
+        "east"
+      ],
+      "title": "Facing",
+      "type": "string",
+      "x-enum-binary-value": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "x-format-version": "1.20.60",
+      "x-underlying-type": "int16"
+    },
+    "Fall On Component": {
+      "title": "Fall On Component",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Flammable Component": {
+      "description": "Describes the flammable properties for this block. If set to true, default values are used. If set to false, or if this component is omitted, the block will not be able to catch on fire naturally from neighbors, but it can still be directly ignited.",
+      "oneOf": [
+        {
+          "type": "boolean",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "boolean"
+        },
+        {
+          "$ref": "#/definitions/Detailed Flammable",
+          "description": "Describes the flammable properties for this block. If this component is omitted, the block will not be able to catch on fire naturally from neighbors, but it can still be directly ignited."
+        }
+      ],
+      "title": "Flammable Component",
+      "x-format-version": "1.26.20"
+    },
+    "FloatRange": {
+      "properties": {
+        "max": {
+          "default": 0,
+          "type": "number",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "float"
+        },
+        "min": {
+          "default": 0,
+          "type": "number",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "float"
+        }
+      },
+      "title": "FloatRange",
+      "type": "object",
+      "x-format-version": "legacy"
+    },
+    "Flower Pottable": {
+      "description": "This component allows the held item version of this block to be interacted with an empty flowerpot to place the block in it.",
+      "title": "Flower Pottable",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Friction": {
+      "description": "Describes the friction for this block in a range of (0.0-0.9). Friction affects an entity's movement speed when it travels on the block. Greater value results in more friction.",
+      "maximum": 0.8999999761581421,
+      "minimum": 0,
+      "title": "Friction",
+      "type": "number",
+      "x-format-version": "1.26.20"
+    },
+    "Geometry": {
+      "description": "The component that describes the geometry to use to render this block. It can be specified as a JSON object with the following fields, or simply as a string containing the description identifier of the geometry to use to render this block. This identifier must either match an existing geometry identifier in any of the loaded resource packs or be one of the currently supported Vanilla identifiers: \"minecraft:geometry.full_block\" or \"minecraft:geometry.cross\".",
+      "oneOf": [
+        {
+          "maxLength": 256,
+          "type": "string",
+          "x-ordinal-index": 0
+        },
+        {
+          "$ref": "#/definitions/Detailed Geometry",
+          "x-runtime-constraint-description": "Cannot use bone visibility feature with minecraft:geometry.cross or minecraft:geometry.full_block"
+        }
+      ],
+      "title": "Geometry",
+      "x-format-version": "1.26.20"
+    },
+    "Instrument": {
+      "enum": [
+        "note.harp",
+        "note.bd",
+        "note.snare",
+        "note.hat",
+        "note.bassattack",
+        "note.flute",
+        "note.bell",
+        "note.guitar",
+        "note.chime",
+        "note.xylophone",
+        "note.iron_xylophone",
+        "note.cow_bell",
+        "note.didgeridoo",
+        "note.bit",
+        "note.banjo",
+        "note.pling",
+        "note.trumpet",
+        "note.trumpet_exposed",
+        "note.trumpet_weathered",
+        "note.trumpet_oxidized",
+        "note.zombie",
+        "note.skeleton",
+        "note.creeper",
+        "note.enderdragon",
+        "note.witherskeleton",
+        "note.piglin",
+        "note.none"
+      ],
+      "title": "Instrument",
+      "type": "string",
+      "x-enum-binary-value": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "x-format-version": "1.26.20",
+      "x-underlying-type": "uint8"
+    },
+    "Instrument Sound": {
+      "additionalProperties": {
+        "$ref": "#/definitions/Instrument",
+        "x-underlying-type": "uint8"
+      },
+      "description": "This defines what sound will play based on above or below relative position to a note block.\nAn instrument can be assigned to the \"up\" and \"down\" faces where at least one face needs to be defined for the component to be valid.\nIf either face is undefined, or the component is omitted, it will use its default values: \"up\" = \"note.harp\" and \"down\" = \"note.none\".\n\"note.none\" can be used to specify no sound for a face.",
+      "maxProperties": 2,
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^(up|down)$",
+        "type": "string"
+      },
+      "title": "Instrument Sound",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Interact Component": {
+      "title": "Interact Component",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Item Descriptor": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      ],
+      "title": "Item Descriptor",
+      "x-format-version": "1.20.50"
+    },
+    "Item Specific Speed": {
+      "properties": {
+        "destroy_speed": {
+          "description": "Mining speed for that specific item. A negative number means the block can't be mined with that item.",
+          "type": "number",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "float"
+        },
+        "item": {
+          "$ref": "#/definitions/Item Descriptor",
+          "description": "The item with a specific mining speed.",
+          "x-ordinal-index": 0
+        }
+      },
+      "required": [
+        "destroy_speed",
+        "item"
+      ],
+      "title": "Item Specific Speed",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Item Visual": {
+      "description": "The \"minecraft:geometry\" component and \"minecraft:material_instances\" component of an item. Can be used instead of having separated component for each.",
+      "properties": {
+        "geometry": {
+          "$ref": "#/definitions/Geometry",
+          "description": "The \"minecraft:geometry\" component of the item.",
+          "x-ordinal-index": 0
+        },
+        "material_instances": {
+          "$ref": "#/definitions/Material Instances Component",
+          "description": "The \"minecraft:material_instances\" component of the item.",
+          "x-ordinal-index": 1
+        }
+      },
+      "required": [
+        "geometry",
+        "material_instances"
+      ],
+      "title": "Item Visual",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Jukebox Playlist Source": {
+      "description": "Allows a jukebox directly below this block to use its existing container as a playlist source. This component is an empty object. It does not create a container and has no effect without one. Requires format_version 1.26.70 or later and the Upcoming Creator Features experiment. To enable it conditionally, define it only in the relevant permutations; omitting it from a permutation does not remove it from the base components.",
+      "title": "Jukebox Playlist Source",
+      "type": "object",
+      "x-format-version": "1.26.70"
+    },
+    "Lava Flammable": {
+      "enum": [
+        "always",
+        "never"
+      ],
+      "title": "Lava Flammable",
+      "type": "string",
+      "x-enum-binary-value": [
+        1,
+        0
+      ],
+      "x-format-version": "1.26.20",
+      "x-underlying-type": "boolean"
+    },
+    "Light Dampening": {
+      "description": "The amount that light will be dampened when it passes through the block. Higher value means the light will be dampened more.",
+      "maximum": 15,
+      "minimum": 0,
+      "title": "Light Dampening",
+      "type": "integer",
+      "x-format-version": "1.26.20"
+    },
+    "Light Emission": {
+      "description": "The amount of light this block will emit. Higher value means more light will be emitted.",
+      "maximum": 15,
+      "minimum": 0,
+      "title": "Light Emission",
+      "type": "integer",
+      "x-format-version": "1.26.20"
+    },
+    "Liquid Detection": {
+      "description": "The definitions for how a block behaves when detecting liquid. Only one rule definition is allowed per liquid type - if multiple are specified, the first will be used and the rest will be ignored.",
+      "properties": {
+        "detection_rules": {
+          "items": {
+            "$ref": "#/definitions/Detection Rule"
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array",
+          "x-ordinal-index": 0
+        }
+      },
+      "required": [
+        "detection_rules"
+      ],
+      "title": "Liquid Detection",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Liquid Reaction": {
+      "enum": [
+        "broken",
+        "popped",
+        "blocking",
+        "no_reaction"
+      ],
+      "title": "Liquid Reaction",
+      "type": "string",
+      "x-enum-binary-value": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "x-format-version": "1.26.20",
+      "x-underlying-type": "uint8"
+    },
+    "Liquid Type": {
+      "enum": [
+        "water"
+      ],
+      "title": "Liquid Type",
+      "type": "string",
+      "x-enum-binary-value": [
+        0
+      ],
+      "x-format-version": "1.26.20",
+      "x-underlying-type": "uint8"
+    },
+    "Loot": {
+      "$ref": "#/definitions/LootTable FileReference",
+      "description": "The path to the loot table, relative to the behavior pack. Path string is limited to 256 characters.",
+      "title": "Loot",
+      "x-format-version": "1.26.20"
+    },
+    "LootTable FileReference": {
+      "maxLength": 256,
+      "title": "LootTable FileReference",
+      "type": "string",
+      "x-format-version": "legacy"
+    },
+    "Map Color": {
+      "description": "Sets the color of the block when rendered to a map.Can be a direct color representation or an object with a \"color\" and \"tint_method\" field.",
+      "oneOf": [
+        {
+          "$ref": "#/definitions/Color255RGB"
+        },
+        {
+          "$ref": "#/definitions/Detailed Map Color",
+          "description": "Sets the color and optional tint of the block."
+        }
+      ],
+      "title": "Map Color",
+      "x-format-version": "1.26.20"
+    },
+    "Material Instance": {
+      "description": "A material instance definition to map to a material instance in a geometry file. The material instance \"*\" will be used for any materials that don't have a match.",
+      "properties": {
+        "alpha_masked_tint": {
+          "default": false,
+          "description": "Is the tint multiplied by the alpha channel of the texture (similar to grass_block's sides). Requires a \"tint_method\" other than \"none\" and a \"render_method\" set to \"opaque\"",
+          "type": "boolean",
+          "x-ordinal-index": 6,
+          "x-underlying-type": "boolean"
+        },
+        "ambient_occlusion": {
+          "default": 1,
+          "description": "Should this material have ambient occlusion applied when lighting? If true, shadows will be created around and underneath the block. Optionally can be constructed with float to control exponent applied to ao value after lighting.",
+          "maximum": 10,
+          "minimum": 0,
+          "type": "number",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "float"
+        },
+        "face_dimming": {
+          "default": true,
+          "description": "Is this material dimmed by the direction it's facing",
+          "type": "boolean",
+          "x-ordinal-index": 4,
+          "x-underlying-type": "boolean"
+        },
+        "isotropic": {
+          "default": false,
+          "description": "Is the faces that this material is applied to randomize their UVs",
+          "type": "boolean",
+          "x-ordinal-index": 5,
+          "x-underlying-type": "boolean"
+        },
+        "render_method": {
+          "$ref": "#/definitions/Block Render Layer",
+          "default": "opaque",
+          "description": "The render method to use. Each material of the block must use the same. The render method can be one of these options:\n\"opaque\" - Used for a regular block texture without an alpha layer. Does not allow for transparency or translucency.\n\"double_sided\" - Used for completely disabling backface culling.\n\"blend\" - Used for a block like stained glass. Allows for transparency and translucency (slightly transparent textures).\n\"alpha_test\" - Used for a block like the vanilla (unstained) glass. Does not allow for translucency, only fully opaque or fully transparent textures. Also disables backface culling.\n\"alpha_test_single_sided\" - Same as \"alpha_test\" but with backface culling.\n\"blend_to_opaque\" - Same as \"blend\" but turn opaque in the distance.\n\"alpha_test_to_opaque\" - Same as \"alpha_test\" but turn opaque in the distance instead of disappearing.\n\"alpha_test_single_sided_to_opaque\" - Same as \"alpha_test_single_sided\" but turn opaque in the distance instead of disappearing.",
+          "x-ordinal-index": 2,
+          "x-underlying-type": "uint8"
+        },
+        "texture": {
+          "$ref": "#/definitions/BlockTexture Reference",
+          "default": "",
+          "description": "Texture name for the material.",
+          "x-ordinal-index": 0
+        },
+        "tint_method": {
+          "$ref": "#/definitions/Tint Method",
+          "default": "none",
+          "description": "Tint multiplied to the color. Tint method logic varies, but often refers to the \"rain\" and \"temperature\" of the biome the block is placed in to compute the tint. Supported tint methods are \"none\", \"default_foliage\", \"birch_foliage\", \"evergreen_foliage\", \"dry_foliage\", \"grass\" and \"water\"",
+          "x-ordinal-index": 3,
+          "x-underlying-type": "uint8"
+        }
+      },
+      "title": "Material Instance",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Material Instances Component": {
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "string",
+            "x-ordinal-index": 0
+          },
+          {
+            "$ref": "#/definitions/Material Instance",
+            "description": "A material instance definition to map to a material instance in a geometry file. The material instance \"*\" will be used for any materials that don't have a match."
+          }
+        ],
+        "x-control-value-type": "uint32"
+      },
+      "description": "The material instances for a block.\nMaps face or material_instance names in a geometry file to an actual material instance. Material instance can either be a full material instance or a name to another already defined instance.\nLimited to 64 instances.",
+      "maxProperties": 64,
+      "propertyNames": {
+        "pattern": "^[a-zA-Z0-9_.:*]+$",
+        "type": "string"
+      },
+      "title": "Material Instances Component",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Molang expression": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/Molang string"
+        },
+        {
+          "type": "number",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "float"
+        }
+      ],
+      "title": "Molang expression",
+      "x-format-version": "legacy"
+    },
+    "Molang expression (object representation)": {
+      "properties": {
+        "expression": {
+          "type": "string",
+          "x-ordinal-index": 0
+        },
+        "version": {
+          "type": "integer",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "int16"
+        }
+      },
+      "required": [
+        "expression",
+        "version"
+      ],
+      "title": "Molang expression (object representation)",
+      "type": "object",
+      "x-format-version": "legacy"
+    },
+    "Molang string": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/definitions/Molang expression (object representation)"
+        }
+      ],
+      "title": "Molang string",
+      "x-format-version": "legacy"
+    },
+    "Movable": {
+      "description": "This defines how a block reacts to being moved by another block like a piston.",
+      "properties": {
+        "movement_type": {
+          "$ref": "#/definitions/Movement Type",
+          "description": "How the block reacts to being pushed by another block like a piston. The options are: \"push_pull\" - The default value for this field. The block will be pushed and pulled by a piston. \"push\" - The block will only be pulled by a piston and will ignore a sticky piston. \"popped\" - The block is destroyed when moved by a piston. \"immovable\" - The block is unaffected by a piston.",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "uint8"
+        },
+        "sticky": {
+          "$ref": "#/definitions/Sticky Type",
+          "default": "none",
+          "description": "How the block should handle adjacent blocks around it when being pushed by another block like a piston. The options are: \"same\" - Adjacent blocks to this block will be moved when moved. This excludes other blocks with the \"same\" property. This will only work with the movement_type: \"push_pull\". \"none\" - The default and will not move adjacent blocks.",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "uint8"
+        }
+      },
+      "required": [
+        "movement_type"
+      ],
+      "title": "Movable",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Movement Type": {
+      "enum": [
+        "push_pull",
+        "push",
+        "popped",
+        "immovable"
+      ],
+      "title": "Movement Type",
+      "type": "string",
+      "x-enum-binary-value": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "x-format-version": "1.26.20",
+      "x-underlying-type": "uint8"
+    },
+    "NWayVisualRotation": {
+      "properties": {
+        "x": {
+          "default": "",
+          "description": "Block state name that controls visual rotation around the x axis.",
+          "maxLength": 256,
+          "type": "string",
+          "x-ordinal-index": 0
+        },
+        "y": {
+          "default": "",
+          "description": "Block state name that controls visual rotation around the y axis.",
+          "maxLength": 256,
+          "type": "string",
+          "x-ordinal-index": 1
+        },
+        "z": {
+          "default": "",
+          "description": "Block state name that controls visual rotation around the z axis.",
+          "maxLength": 256,
+          "type": "string",
+          "x-ordinal-index": 2
+        }
+      },
+      "title": "NWayVisualRotation",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Neighbor Change": {
+      "description": "Configures which neighboring block changes can trigger a block custom component event.",
+      "properties": {
+        "neighbor_directions": {
+          "default": [
+            "all"
+          ],
+          "description": "The directions to observe: all, up, down, north, south, west, or east. The all value must be used alone.",
+          "items": {
+            "$ref": "#/definitions/Neighbor Change Direction",
+            "x-underlying-type": "uint8"
+          },
+          "maxProperties": 6,
+          "minProperties": 1,
+          "type": "array",
+          "x-ordinal-index": 0
+        }
+      },
+      "title": "Neighbor Change",
+      "type": "object",
+      "x-format-version": "1.26.60"
+    },
+    "Neighbor Change Direction": {
+      "enum": [
+        "all",
+        "up",
+        "down",
+        "north",
+        "south",
+        "west",
+        "east"
+      ],
+      "title": "Neighbor Change Direction",
+      "type": "string",
+      "x-enum-binary-value": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "x-format-version": "1.26.60",
+      "x-underlying-type": "uint8"
+    },
+    "Placed Component": {
+      "title": "Placed Component",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Placement Condition": {
+      "properties": {
+        "allowed_faces": {
+          "$ref": "#/definitions/Blocked Directions",
+          "default": [
+            "down",
+            "up",
+            "north",
+            "south",
+            "west",
+            "east"
+          ],
+          "description": "List of any of the following strings describing which face(s) this block can be placed on",
+          "x-ordinal-index": 0
+        },
+        "block_filter": {
+          "default": [],
+          "description": "List of blocks that this block can be placed against in the \"allowed_faces\" direction. Each block in this list can either be specified as a String (block name) or as a BlockDescriptor.",
+          "items": {
+            "$ref": "#/definitions/Block Descriptor"
+          },
+          "maxItems": 64,
+          "type": "array",
+          "x-ordinal-index": 1
+        }
+      },
+      "title": "Placement Condition",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Placement Filter": {
+      "properties": {
+        "conditions": {
+          "default": [],
+          "description": "List of conditions where the block can be placed/survive",
+          "items": {
+            "$ref": "#/definitions/Placement Condition"
+          },
+          "maxItems": 64,
+          "type": "array",
+          "x-ordinal-index": 0
+        }
+      },
+      "title": "Placement Filter",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Player Destroyed Component": {
+      "title": "Player Destroyed Component",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Player Placing Component": {
+      "title": "Player Placing Component",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Precipitation Behavior": {
+      "enum": [
+        "none",
+        "obstruct_rain",
+        "obstruct_rain_accumulate_snow",
+        "snowlogging"
+      ],
+      "title": "Precipitation Behavior",
+      "type": "string",
+      "x-enum-binary-value": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "x-format-version": "1.26.20",
+      "x-underlying-type": "uint8"
+    },
+    "Precipitation Interactions": {
+      "description": "Determines interactions the block will have with different precipitations. Three possible values: obstruct_rain, obstruct_rain_accumulate_snow and none",
+      "properties": {
+        "precipitation_behavior": {
+          "$ref": "#/definitions/Precipitation Behavior",
+          "description": "What behavior should the block have. Possible values: obstruct_rain, obstruct_rain_accumulate_snow, snowlogging, and none",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "uint8"
+        }
+      },
+      "required": [
+        "precipitation_behavior"
+      ],
+      "title": "Precipitation Interactions",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Queued Ticking Component": {
+      "title": "Queued Ticking Component",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Random Offset": {
+      "description": "This component defines a random offset for the block, seeded based on the block's position and the specified range and steps. It affects the block's rendered position, outline, and collision.\nIf the random offset causes the collision box to extend beyond the bounds of a cube, the offset range will automatically adjust to keep the collision box within the cube.\nCulling for this block is performed without considering the random offset.",
+      "properties": {
+        "x": {
+          "$ref": "#/definitions/Range And Steps",
+          "default": {
+            "range": {
+              "max": 0,
+              "min": 0
+            },
+            "steps": 0
+          },
+          "x-ordinal-index": 0
+        },
+        "y": {
+          "$ref": "#/definitions/Range And Steps",
+          "default": {
+            "range": {
+              "max": 0,
+              "min": 0
+            },
+            "steps": 0
+          },
+          "x-ordinal-index": 1
+        },
+        "z": {
+          "$ref": "#/definitions/Range And Steps",
+          "default": {
+            "range": {
+              "max": 0,
+              "min": 0
+            },
+            "steps": 0
+          },
+          "x-ordinal-index": 2
+        }
+      },
+      "title": "Random Offset",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Random Ticking Component": {
+      "title": "Random Ticking Component",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Range And Steps": {
+      "properties": {
+        "range": {
+          "$ref": "#/definitions/FloatRange",
+          "description": "The range of the random offset.",
+          "x-ordinal-index": 0,
+          "x-runtime-constraint-description": "Check that the limits imposed on the range (minimum, maximum and maximum distance between values) are respected"
+        },
+        "steps": {
+          "default": 0,
+          "description": "The number of steps between the range. Specify 0 for all possible values between the range.",
+          "minimum": 0,
+          "type": "integer",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "uint32"
+        }
+      },
+      "required": [
+        "range"
+      ],
+      "title": "Range And Steps",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Redstone Conductivity": {
+      "description": "The basic redstone properties of a block. If the component is not provided the default values are used.",
+      "properties": {
+        "allows_wire_to_step_down": {
+          "default": true,
+          "description": "Specifies if redstone wire can stair-step downward on the block.",
+          "type": "boolean",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "boolean"
+        },
+        "redstone_conductor": {
+          "default": false,
+          "description": "Specifies if the block can be powered by redstone.",
+          "type": "boolean",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "boolean"
+        }
+      },
+      "title": "Redstone Conductivity",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Redstone Consumer": {
+      "description": "A component describing how a block can consume and potentially propagate a redstone signal. This component is not available for block permutations.",
+      "properties": {
+        "min_power": {
+          "default": 0,
+          "description": "Optional minimum value for incoming signal strength. If signal strength is greater than or equal to this value then the 'onRedstoneUpdate' event is sent to Scripts. Defaults to 0 meaning event is always emitted.",
+          "maximum": 15,
+          "minimum": 0,
+          "type": "integer",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "uint8"
+        },
+        "propagates_power": {
+          "default": false,
+          "description": "Optional Boolean to control whether a signal can pass through this block or not, defaults to false.",
+          "type": "boolean",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "boolean"
+        }
+      },
+      "title": "Redstone Consumer",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Redstone Producer": {
+      "description": "The definitions for how a block can produce a redstone signal.",
+      "properties": {
+        "connected_faces": {
+          "default": [
+            "down",
+            "up",
+            "north",
+            "south",
+            "west",
+            "east"
+          ],
+          "description": "The list of faces that are considered connected to the circuit. If a face is not connected, it will not provide power to the block touching that face.\nBy default, all faces are connected.",
+          "items": {
+            "$ref": "#/definitions/Facing",
+            "x-underlying-type": "int16"
+          },
+          "type": "array",
+          "x-ordinal-index": 2
+        },
+        "power": {
+          "description": "The strength of the redstone signal produced by this block. 0 means no signal and higher numbers mean stronger signal.",
+          "maximum": 15,
+          "minimum": 0,
+          "type": "integer",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "uint8"
+        },
+        "strongly_powered_face": {
+          "$ref": "#/definitions/Facing",
+          "description": "The block touching this face will become strongly powered with the signal level strength of \"power\".\nStrongly powered blocks will power adjacent blocks.\nBy default, the block will not strongly power any face.",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "int16"
+        },
+        "transform_relative": {
+          "default": true,
+          "description": "If true, the \"strongly_powered_face\" and \"connected_faces\" properties will be rotated according to the \"minecraft:transformation\" component.",
+          "type": "boolean",
+          "x-ordinal-index": 3,
+          "x-underlying-type": "boolean"
+        }
+      },
+      "required": [
+        "power"
+      ],
+      "title": "Redstone Producer",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Replaceable": {
+      "description": "A block with this component can be replaced when another block is placed in the same block position.",
+      "title": "Replaceable",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Selection Box": {
+      "description": "Defines the area of the block that is selected by the player's cursor. If set to true, default values are used. If set to false, this block is not selectable by the player's cursor. If this component is omitted, default values are used.",
+      "oneOf": [
+        {
+          "type": "boolean",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "boolean"
+        },
+        {
+          "$ref": "#/definitions/Bounding Box Data 2",
+          "description": "Information for the collision box.",
+          "x-runtime-constraint-description": "\"origin\" + \"size\", must be inside the following limit: Vec3(-8,0,-8) and Vec3(8,16,8)"
+        }
+      ],
+      "title": "Selection Box",
+      "x-format-version": "1.26.20"
+    },
+    "Sound Block Component": {
+      "description": "Defines a sound type for the block.",
+      "properties": {
+        "sound": {
+          "default": "",
+          "maxLength": 256,
+          "type": "string",
+          "x-ordinal-index": 0
+        }
+      },
+      "title": "Sound Block Component",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Step Off Component": {
+      "title": "Step Off Component",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Step On Component": {
+      "title": "Step On Component",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Sticky Type": {
+      "enum": [
+        "none",
+        "same"
+      ],
+      "title": "Sticky Type",
+      "type": "string",
+      "x-enum-binary-value": [
+        0,
+        1
+      ],
+      "x-format-version": "1.26.20",
+      "x-underlying-type": "uint8"
+    },
+    "Support": {
+      "description": "Defines the support shape of the block. Currently only allows for blocks to have the same shape as a Vanilla fence and Vanilla stair. To work with custom stairs, requires the use of \"minecraft:vertical_half\" and \"minecraft:cardinal_direction\" or \"minecraft:facing_direction\" which can be set through the \"minecraft:placement_direction\" block trait. Custom blocks without this component will default to unit cube support. The type of support shape for this block. Currently, the options are: \"fence\" and \"stair\".",
+      "properties": {
+        "shape": {
+          "$ref": "#/definitions/Support Shape",
+          "description": "Required field. The type of support shape for this block.",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "int32"
+        }
+      },
+      "required": [
+        "shape"
+      ],
+      "title": "Support",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Support Shape": {
+      "enum": [
+        "fence",
+        "stair"
+      ],
+      "title": "Support Shape",
+      "type": "string",
+      "x-enum-binary-value": [
+        0,
+        1
+      ],
+      "x-format-version": "1.26.20",
+      "x-underlying-type": "int32"
+    },
+    "Tags": {
+      "description": "Use this component to define tags, vanilla or custom. Valid tags are of the format \"namespace:tag_name\". The array of tags must be non-empty.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array",
+      "x-format-version": "1.26.20"
+    },
+    "Tick": {
+      "properties": {
+        "interval_range": {
+          "description": "A range of values, specified in ticks, that will be used to decide the interval between times this block will tick. Each interval will be chosen randomly from the range, so the times between this block ticking will differ given an interval_range of two different values. If the values in the interval_range are the same, the block will always be ticked after that number of ticks.",
+          "items": {
+            "minimum": 0,
+            "type": "integer",
+            "x-underlying-type": "uint32"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array",
+          "x-ordinal-index": 0,
+          "x-runtime-constraint-description": "The first value must be equal or lower than the second value"
+        },
+        "looping": {
+          "default": true,
+          "description": "Does the block tick continuously? If false, the block will only be ticked once, after a delay equal to a number of ticks randomly chosen from the interval_range. If true, the block will loop, and each interval between ticks will be equal to a number of ticks randomly chosen from the interval_range.",
+          "type": "boolean",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "boolean"
+        }
+      },
+      "required": [
+        "interval_range"
+      ],
+      "title": "Tick",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Tint Method": {
+      "enum": [
+        "none",
+        "default_foliage",
+        "birch_foliage",
+        "evergreen_foliage",
+        "dry_foliage",
+        "grass",
+        "water"
+      ],
+      "title": "Tint Method",
+      "type": "string",
+      "x-enum-binary-value": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "x-format-version": "1.26.20",
+      "x-underlying-type": "uint8"
+    },
+    "Transformation": {
+      "properties": {
+        "rotation": {
+          "$ref": "#/definitions/vec3",
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "description": "The block's rotation in increments of 90 degrees",
+          "multipleOf": 90,
+          "x-ordinal-index": 3
+        },
+        "rotation_pivot": {
+          "$ref": "#/definitions/vec3",
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "description": "The block's rotation pivot",
+          "x-ordinal-index": 4
+        },
+        "scale": {
+          "$ref": "#/definitions/vec3",
+          "default": [
+            1,
+            1,
+            1
+          ],
+          "description": "The block's scale",
+          "x-ordinal-index": 1
+        },
+        "scale_pivot": {
+          "$ref": "#/definitions/vec3",
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "description": "The block's scale pivot",
+          "x-ordinal-index": 2
+        },
+        "translation": {
+          "$ref": "#/definitions/vec3",
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "description": "The block's translation",
+          "x-ordinal-index": 0
+        }
+      },
+      "title": "Transformation",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "Vibration Properties": {
+      "properties": {
+        "dampen_vibrations": {
+          "default": false,
+          "type": "boolean",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "boolean"
+        },
+        "occlude_vibrations": {
+          "default": false,
+          "type": "boolean",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "boolean"
+        }
+      },
+      "title": "Vibration Properties",
+      "type": "object",
+      "x-format-version": "1.26.60"
+    },
+    "block_entity": {
+      "description": "Adds per-instance metadata for this block.",
+      "properties": {
+        "container": {
+          "$ref": "#/definitions/container",
+          "description": "Adds a container to this block.",
+          "x-ordinal-index": 2
+        },
+        "dynamic_properties": {
+          "default": false,
+          "description": "Dynamic-properties can store and retrieve variables on a block via scripting, more at https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/blockdynamicpropertiescomponent. ",
+          "type": "boolean",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "boolean"
+        },
+        "entity_storage": {
+          "default": false,
+          "description": "Stores serialized entities in this block via scripting.",
+          "type": "boolean",
+          "x-ordinal-index": 1,
+          "x-underlying-type": "boolean"
+        }
+      },
+      "title": "block_entity",
+      "type": "object",
+      "x-format-version": "1.26.60"
+    },
+    "chest_obstruction": {
+      "description": "This defines how a block reacts to a chest being opened underneath it.",
+      "properties": {
+        "obstruction_rule": {
+          "$ref": "#/definitions/Chest Obstruction rule",
+          "default": "shape",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "uint8"
+        }
+      },
+      "title": "chest_obstruction",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "compound_proxy": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "x-underlying-type": "int32"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "boolean",
+          "x-underlying-type": "boolean"
+        }
+      ],
+      "title": "compound_proxy",
+      "x-format-version": "1.20.50"
+    },
+    "container": {
+      "properties": {
+        "show_ui_on_interaction": {
+          "default": true,
+          "description": "Determines whether interacting with this block opens its container UI. Defaults to true. When false, normal block interaction events can run instead.",
+          "type": "boolean",
+          "x-ordinal-index": 2,
+          "x-underlying-type": "boolean"
+        },
+        "slot_count": {
+          "description": "Sets the number of slots in the container.",
+          "maximum": 54,
+          "minimum": 1,
+          "type": "integer",
+          "x-ordinal-index": 0,
+          "x-underlying-type": "uint8"
+        },
+        "title": {
+          "description": "Optional container title, stored as a language file key or raw text. Must be nonempty and at most 256 characters.",
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string",
+          "x-ordinal-index": 1
+        }
+      },
+      "required": [
+        "slot_count"
+      ],
+      "title": "container",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "leashable": {
+      "description": "Allows a block to have a lead tied to it.",
+      "properties": {
+        "offset": {
+          "$ref": "#/definitions/vec3",
+          "default": [
+            0,
+            0.25,
+            0
+          ],
+          "x-ordinal-index": 0
+        }
+      },
+      "title": "leashable",
+      "type": "object",
+      "x-format-version": "1.26.20"
+    },
+    "vec3": {
+      "oneOf": [
+        {
+          "items": {
+            "type": "number",
+            "x-underlying-type": "float"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "default": 0,
+              "type": "number",
+              "x-ordinal-index": 0,
+              "x-underlying-type": "float"
+            },
+            "y": {
+              "default": 0,
+              "type": "number",
+              "x-ordinal-index": 1,
+              "x-underlying-type": "float"
+            },
+            "z": {
+              "default": 0,
+              "type": "number",
+              "x-ordinal-index": 2,
+              "x-underlying-type": "float"
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "title": "vec3",
+      "x-format-version": "1.21.100"
+    }
+  },
+  "properties": {
+    "minecraft:block_entity": {
+      "$ref": "#/definitions/block_entity",
+      "description": "Adds per-instance metadata for this block."
+    },
+    "minecraft:breathability": {
+      "$ref": "#/definitions/Block Breathability Component",
+      "deprecated": true
+    },
+    "minecraft:chest_obstruction": {
+      "$ref": "#/definitions/chest_obstruction",
+      "description": "This defines how a block reacts to a chest being opened underneath it."
+    },
+    "minecraft:collision_box": {
+      "$ref": "#/definitions/Collision Box",
+      "description": "Defines the area of the block that collides with entities. If set to true, default values are used. If set to false, the block's collision with entities is disabled. If this component is omitted, default values are used."
+    },
+    "minecraft:connection_rule": {
+      "$ref": "#/definitions/Connection Rule",
+      "description": "Defines whether other blocks such as fences, walls, bars, and glass panes are allowed to connect to this block."
+    },
+    "minecraft:crafting_table": {
+      "$ref": "#/definitions/Crafting Table",
+      "description": "Makes your block into a custom crafting table which enables the crafting table UI and the ability to craft recipes."
+    },
+    "minecraft:destructible_by_explosion": {
+      "$ref": "#/definitions/Destructible By Explosion",
+      "description": "Describes the destructible by explosion properties for this block. If set to true, the block will have the default explosion resistance. If set to false, this block is indestructible by explosion. If the component is omitted, the block will have the default explosion resistance."
+    },
+    "minecraft:destructible_by_mining": {
+      "$ref": "#/definitions/Destructible By Mining",
+      "description": "Describes the destructible by mining properties for this block. If set to true, the block will take the default number of seconds to destroy. If set to false, this block is indestructible by mining. If the component is omitted, the block will take the default number of seconds to mine."
+    },
+    "minecraft:destruction_particles": {
+      "$ref": "#/definitions/Destruction Particles",
+      "description": "Sets the particles that will be used when block is destroyed. This component can be omitted."
+    },
+    "minecraft:display_name": {
+      "$ref": "#/definitions/Display Name",
+      "description": "Specifies the language file key that maps to what text will be displayed when you hover over the block in your inventory and hotbar. If the string given can not be resolved as a loc string, the raw string given will be displayed. If this component is omitted, the name of the block will be used as the display name."
+    },
+    "minecraft:embedded_visual": {
+      "$ref": "#/definitions/Embedded Visual",
+      "description": "This defines how a block embedded into an other block renders. Eg. a block in a flowerpot."
+    },
+    "minecraft:enchantment_power_transmitter": {
+      "$ref": "#/definitions/Enchantment Power Transmitter",
+      "description": "Describes the enchantment power transmission properties of this block. If set to true and this block is placed in the 1 block gap between an enchantment table and a bookshelf, the enchantment table will remain powered by the bookshelf."
+    },
+    "minecraft:entity_fall_on": {
+      "$ref": "#/definitions/Entity Fall On",
+      "description": "Configures the behavior of an entity falling on this block. The minimum distance in blocks that an actor needs to fall before events are triggered."
+    },
+    "minecraft:flammable": {
+      "$ref": "#/definitions/Flammable Component",
+      "description": "Describes the flammable properties for this block. If set to true, default values are used. If set to false, or if this component is omitted, the block will not be able to catch on fire naturally from neighbors, but it can still be directly ignited."
+    },
+    "minecraft:flower_pottable": {
+      "$ref": "#/definitions/Flower Pottable",
+      "description": "This component allows the held item version of this block to be interacted with an empty flowerpot to place the block in it."
+    },
+    "minecraft:friction": {
+      "$ref": "#/definitions/Friction",
+      "description": "Describes the friction for this block in a range of (0.0-0.9). Friction affects an entity's movement speed when it travels on the block. Greater value results in more friction."
+    },
+    "minecraft:geometry": {
+      "$ref": "#/definitions/Geometry",
+      "description": "The component that describes the geometry to use to render this block. It can be specified as a JSON object with the following fields, or simply as a string containing the description identifier of the geometry to use to render this block. This identifier must either match an existing geometry identifier in any of the loaded resource packs or be one of the currently supported Vanilla identifiers: \"minecraft:geometry.full_block\" or \"minecraft:geometry.cross\"."
+    },
+    "minecraft:instrument_sound": {
+      "$ref": "#/definitions/Instrument Sound",
+      "description": "This defines what sound will play based on above or below relative position to a note block.\nAn instrument can be assigned to the \"up\" and \"down\" faces where at least one face needs to be defined for the component to be valid.\nIf either face is undefined, or the component is omitted, it will use its default values: \"up\" = \"note.harp\" and \"down\" = \"note.none\".\n\"note.none\" can be used to specify no sound for a face."
+    },
+    "minecraft:item_visual": {
+      "$ref": "#/definitions/Item Visual",
+      "description": "The \"minecraft:geometry\" component and \"minecraft:material_instances\" component of an item. Can be used instead of having separated component for each."
+    },
+    "minecraft:jukebox_playlist_source": {
+      "$ref": "#/definitions/Jukebox Playlist Source",
+      "description": "Allows a jukebox directly below this block to use its existing container as a playlist source. This component is an empty object. It does not create a container and has no effect without one. Requires format_version 1.26.70 or later and the Upcoming Creator Features experiment. To enable it conditionally, define it only in the relevant permutations; omitting it from a permutation does not remove it from the base components."
+    },
+    "minecraft:leashable": {
+      "$ref": "#/definitions/leashable",
+      "description": "Allows a block to have a lead tied to it."
+    },
+    "minecraft:light_dampening": {
+      "$ref": "#/definitions/Light Dampening",
+      "description": "The amount that light will be dampened when it passes through the block. Higher value means the light will be dampened more."
+    },
+    "minecraft:light_emission": {
+      "$ref": "#/definitions/Light Emission",
+      "description": "The amount of light this block will emit. Higher value means more light will be emitted."
+    },
+    "minecraft:liquid_detection": {
+      "$ref": "#/definitions/Liquid Detection",
+      "description": "The definitions for how a block behaves when detecting liquid. Only one rule definition is allowed per liquid type - if multiple are specified, the first will be used and the rest will be ignored."
+    },
+    "minecraft:loot": {
+      "$ref": "#/definitions/Loot",
+      "description": "The path to the loot table, relative to the behavior pack. Path string is limited to 256 characters."
+    },
+    "minecraft:map_color": {
+      "$ref": "#/definitions/Map Color",
+      "description": "Sets the color of the block when rendered to a map.Can be a direct color representation or an object with a \"color\" and \"tint_method\" field."
+    },
+    "minecraft:material_instances": {
+      "$ref": "#/definitions/Material Instances Component",
+      "description": "The material instances for a block.\nMaps face or material_instance names in a geometry file to an actual material instance. Material instance can either be a full material instance or a name to another already defined instance.\nLimited to 64 instances."
+    },
+    "minecraft:movable": {
+      "$ref": "#/definitions/Movable",
+      "description": "This defines how a block reacts to being moved by another block like a piston."
+    },
+    "minecraft:neighbor_change": {
+      "$ref": "#/definitions/Neighbor Change",
+      "description": "Configures which neighboring block changes can trigger a block custom component event."
+    },
+    "minecraft:on_fall_on": {
+      "$ref": "#/definitions/Fall On Component",
+      "deprecated": true
+    },
+    "minecraft:on_interact": {
+      "$ref": "#/definitions/Interact Component",
+      "deprecated": true
+    },
+    "minecraft:on_placed": {
+      "$ref": "#/definitions/Placed Component",
+      "deprecated": true
+    },
+    "minecraft:on_player_destroyed": {
+      "$ref": "#/definitions/Player Destroyed Component",
+      "deprecated": true
+    },
+    "minecraft:on_player_placing": {
+      "$ref": "#/definitions/Player Placing Component",
+      "deprecated": true
+    },
+    "minecraft:on_step_off": {
+      "$ref": "#/definitions/Step Off Component",
+      "deprecated": true
+    },
+    "minecraft:on_step_on": {
+      "$ref": "#/definitions/Step On Component",
+      "deprecated": true
+    },
+    "minecraft:placement_filter": {
+      "$ref": "#/definitions/Placement Filter"
+    },
+    "minecraft:precipitation_interactions": {
+      "$ref": "#/definitions/Precipitation Interactions",
+      "description": "Determines interactions the block will have with different precipitations. Three possible values: obstruct_rain, obstruct_rain_accumulate_snow and none"
+    },
+    "minecraft:queued_ticking": {
+      "$ref": "#/definitions/Queued Ticking Component",
+      "deprecated": true
+    },
+    "minecraft:random_offset": {
+      "$ref": "#/definitions/Random Offset",
+      "description": "This component defines a random offset for the block, seeded based on the block's position and the specified range and steps. It affects the block's rendered position, outline, and collision.\nIf the random offset causes the collision box to extend beyond the bounds of a cube, the offset range will automatically adjust to keep the collision box within the cube.\nCulling for this block is performed without considering the random offset."
+    },
+    "minecraft:random_ticking": {
+      "$ref": "#/definitions/Random Ticking Component",
+      "deprecated": true
+    },
+    "minecraft:redstone_conductivity": {
+      "$ref": "#/definitions/Redstone Conductivity",
+      "description": "The basic redstone properties of a block. If the component is not provided the default values are used."
+    },
+    "minecraft:redstone_consumer": {
+      "$ref": "#/definitions/Redstone Consumer",
+      "description": "A component describing how a block can consume and potentially propagate a redstone signal. This component is not available for block permutations."
+    },
+    "minecraft:redstone_producer": {
+      "$ref": "#/definitions/Redstone Producer",
+      "description": "The definitions for how a block can produce a redstone signal."
+    },
+    "minecraft:replaceable": {
+      "$ref": "#/definitions/Replaceable",
+      "description": "A block with this component can be replaced when another block is placed in the same block position."
+    },
+    "minecraft:selection_box": {
+      "$ref": "#/definitions/Selection Box",
+      "description": "Defines the area of the block that is selected by the player's cursor. If set to true, default values are used. If set to false, this block is not selectable by the player's cursor. If this component is omitted, default values are used."
+    },
+    "minecraft:sound": {
+      "$ref": "#/definitions/Sound Block Component",
+      "description": "Defines a sound type for the block."
+    },
+    "minecraft:support": {
+      "$ref": "#/definitions/Support",
+      "description": "Defines the support shape of the block. Currently only allows for blocks to have the same shape as a Vanilla fence and Vanilla stair. To work with custom stairs, requires the use of \"minecraft:vertical_half\" and \"minecraft:cardinal_direction\" or \"minecraft:facing_direction\" which can be set through the \"minecraft:placement_direction\" block trait. Custom blocks without this component will default to unit cube support. The type of support shape for this block. Currently, the options are: \"fence\" and \"stair\"."
+    },
+    "minecraft:tags": {
+      "$ref": "#/definitions/Tags",
+      "description": "Use this component to define tags, vanilla or custom. Valid tags are of the format \"namespace:tag_name\". The array of tags must be non-empty."
+    },
+    "minecraft:tick": {
+      "$ref": "#/definitions/Tick"
+    },
+    "minecraft:transformation": {
+      "$ref": "#/definitions/Transformation"
+    },
+    "minecraft:unit_cube": {
+      "$ref": "#/definitions/Block Unit Cube Component",
+      "deprecated": true
+    },
+    "minecraft:vibration_properties": {
+      "$ref": "#/definitions/Vibration Properties"
+    }
+  },
+  "title": "Components",
+  "type": "object",
+  "x-format-version": "1.26.70"
+}
