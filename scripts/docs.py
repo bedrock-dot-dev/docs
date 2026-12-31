@@ -1,4 +1,4 @@
-import shutil, re
+import json, re, shutil, subprocess
 from pathlib import Path
 
 import constants as Constants
@@ -15,6 +15,7 @@ def get_docs_update(version: MinecraftVersion, source_path: Path) -> None:
     if not (metadata_path / 'doc_modules').exists():
       warn(f'No doc_modules found for {version}')
     save_components(source_path, documentation_path / 'metadata', version)
+    save_source(source_path, documentation_path / 'metadata')
   else:
     warn(f'No metadata found for {version}')
 
@@ -27,6 +28,13 @@ def get_docs_update(version: MinecraftVersion, source_path: Path) -> None:
 
   if doc_version != None and doc_version != version:
     print(f'Warning: Got version {doc_version} (from documentation) instead of expected {version}. Continuing process.')
+
+def save_source(source_path: Path, metadata_path: Path) -> None:
+  """
+  Saves the commit the files came from, so they can be linked to
+  """
+  commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=source_path, text=True).strip()
+  (metadata_path / 'source.json').write_text(json.dumps({'commit': commit}, indent=2) + '\n')
 
 def prepare_documentation(documentation_path: Path) -> MinecraftVersion | None:
   """
