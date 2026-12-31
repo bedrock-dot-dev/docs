@@ -111,6 +111,14 @@ def vanilla(folder, key):
     entry.update(used_by=sorted(entry['used_by']), fields=sorted(entry['fields']))
   return result
 
+def entity_files(folder):
+  files = {}
+  for path in sorted(folder.glob('*.json')):
+    owner = read(path).get('minecraft:entity', {}).get('description', {}).get('identifier')
+    if owner:
+      files[owner] = path.name
+  return files
+
 def save(path, data):
   path.parent.mkdir(parents=True, exist_ok=True)
   path.write_text(json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2) + '\n', encoding='utf-8')

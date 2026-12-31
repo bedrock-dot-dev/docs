@@ -3,7 +3,7 @@ from pathlib import Path
 
 import constants as Constants
 from util import MinecraftVersion
-from components import save_components, warn
+from components import entity_files, save_components, warn
 
 def get_docs_update(version: MinecraftVersion, source_path: Path) -> None:
   documentation_path = Constants.TMP_PATH / version.as_path()
@@ -31,10 +31,16 @@ def get_docs_update(version: MinecraftVersion, source_path: Path) -> None:
 
 def save_source(source_path: Path, metadata_path: Path) -> None:
   """
-  Saves the commit the files came from, so they can be linked to
+  Saves the commit the files came from and the file of each entity, so they can
+  be linked to
   """
   commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=source_path, text=True).strip()
-  (metadata_path / 'source.json').write_text(json.dumps({'commit': commit}, indent=2) + '\n')
+  source = {'commit': commit}
+  try:
+    source['entities'] = entity_files(source_path / 'behavior_pack/entities')
+  except Exception as error:
+    warn(f'No entity files saved: {error!r}')
+  (metadata_path / 'source.json').write_text(json.dumps(source, indent=2) + '\n')
 
 def prepare_documentation(documentation_path: Path) -> MinecraftVersion | None:
   """
