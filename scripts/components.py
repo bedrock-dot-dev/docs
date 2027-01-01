@@ -111,12 +111,12 @@ def vanilla(folder, key):
     entry.update(used_by=sorted(entry['used_by']), fields=sorted(entry['fields']))
   return result
 
-def entity_files(folder):
+def entity_files(source):
   files = {}
-  for path in sorted(folder.glob('*.json')):
+  for path in sorted((source / 'behavior_pack/entities').glob('*.json')):
     owner = read(path).get('minecraft:entity', {}).get('description', {}).get('identifier')
     if owner:
-      files[owner] = path.name
+      files[owner] = path.relative_to(source).as_posix()
   return files
 
 def save(path, data):

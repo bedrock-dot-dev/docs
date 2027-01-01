@@ -37,7 +37,7 @@ def save_source(source_path: Path, metadata_path: Path) -> None:
   commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=source_path, text=True).strip()
   source = {'commit': commit}
   try:
-    source['entities'] = entity_files(source_path / 'behavior_pack/entities')
+    source['entities'] = entity_files(source_path)
   except Exception as error:
     warn(f'No entity files saved: {error!r}')
   (metadata_path / 'source.json').write_text(json.dumps(source, indent=2) + '\n')
